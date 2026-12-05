@@ -92,8 +92,12 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 
 ## 3. Answer findings
 
-Check each finding and severity yourself. Another path, rare case, or
-small cost is a nit, whatever label it came with.
+Sol hunts; you judge. It finds real problems but cannot tell a rock from a
+diamond, so ignore its severity, reasoning, and suggested fix. Treat each
+finding as a pointer: read the code and decide yourself whether it is real,
+how much it matters, and what the fix is. Another path, rare case, or small
+cost is a nit, whatever label it came with. Every severity this skill acts on
+(budget, next round, stop) is your grade, not Sol's.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
