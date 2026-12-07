@@ -15,9 +15,16 @@ Make the most minimal possible changes to appease the Sol reviewers. Be careful 
 
 - Default: 3 rounds total. Round 1 is full. Later rounds check only
   changed code and open findings.
-- Extend to 5 only for security, permissions, auth, data loss, or state/concurrency, while a blocker or should stays open with evidence. Or when the user asks.
+- Extend to 5 only for security, permissions, auth, data loss, or state/concurrency, while a blocker stays open with evidence. Or when the user asks.
 - Stop early if a round returns only nits. Declined nits and comment,
   doc, or format-only fixes need no new round.
+- Rising bar: from round 3 on, only blockers keep the loop going. New
+  shoulds become follow-ups. Sol always finds something; that alone is not
+  a reason to continue.
+- Step back: if a round finds real problems in code your earlier fixes
+  added, stop patching. Rethink the approach and rewrite it smaller; ask
+  `council` for an approach if you have no better one. Review the rewrite
+  with a full round. It counts toward the budget.
 - One reviewer only. Sol must not start subagents or reviewers.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
