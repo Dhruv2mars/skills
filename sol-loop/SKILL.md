@@ -23,10 +23,9 @@ Make the most minimal possible changes to appease the Sol reviewers. Be careful 
   always finds something; that alone is not a reason to continue.
 - Step back: if a round finds findings that still count under the rising
   bar in code your earlier fixes added, and budget remains, stop patching.
-  Rethink the approach and rewrite it smaller; if you
-  have no better one, ask `council` once for an approach, not a review.
-  The rewrite takes the next round, if budget remains, with the round 1
-  scope. No budget left: stop as stuck.
+  Rethink the approach and rewrite it smaller; if you have no better one,
+  ask `council` once for an approach, not a review. The rewrite takes the
+  next round, with the round 1 scope.
 - One reviewer only. Sol must not start subagents or reviewers.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
