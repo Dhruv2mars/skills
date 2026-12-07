@@ -35,6 +35,8 @@ jobs:
             grep -q '^description: .\{20,\}' <<<"$fm" || { echo "::error file=$f::frontmatter needs a description"; fail=1; }
           done
           exit $fail
+      - name: Skills mark a trail ready only through trail-ready.sh
+        run: .github/check-trail-ready.sh
       - name: The mirror's reporter matches the github-mirror template
         run: cmp .github/workflows/report.yml github-mirror/report.yml
       - name: Workflows and the template lint clean

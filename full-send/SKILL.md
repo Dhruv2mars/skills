@@ -19,7 +19,8 @@ assume full autonomy. If they did, everything below applies.
 
 You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on
 this task's branch. Open or update a real PR, mark a draft ready, and keep its
-description current. Merge the PR once the ready check passes. Preserve
+description current. On an Entire trail, mark it ready only with
+[trail-ready.sh](trail-ready.sh), which skips repos without an approval gate. Merge the PR once the ready check passes. Preserve
 unrelated work and stay within scope.
 
 Never push to the default branch, force-push any other branch, or bypass
@@ -144,7 +145,10 @@ steps: fix it, prove the fix, push, and review again.
 
 - Your proof covers every change in the diff, and the description says how
   you proved it. Screenshots or recordings are attached for UI changes. The
-  description matches the final diff, and the PR is ready, not a draft.
+  description matches the final diff, and the PR is ready, not a draft. On an
+  Entire trail, `trail-ready.sh` printed `trail: ready` or
+  `trail: open, no approval gate`; quote that line wherever you describe the
+  trail's state, and never call a trail without an approval gate ready.
 - Sol agreed on the current behavior diff (see `sol-loop`), and the
   description has the `Reviewed with sol-loop` line.
 - Required checks are green. Every failure is fixed, or proven to be an

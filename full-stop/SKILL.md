@@ -19,7 +19,8 @@ clear request. If he did, everything below applies.
 
 You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on
 this task's branch. Open or update a real PR, mark a draft ready, and keep its
-description current. Preserve unrelated work and stay within scope.
+description current. On an Entire trail, mark it ready only with
+[trail-ready.sh](../full-send/trail-ready.sh), which skips repos without an approval gate. Preserve unrelated work and stay within scope.
 
 Never merge, enable auto-merge, enter a merge queue, push to the default
 branch, force-push any other branch, bypass branch protection, or delegate any
@@ -134,7 +135,10 @@ that you know still needs work from you.
 
 - Your proof covers every change in the diff, and the description says how
   you proved it. Screenshots or recordings are attached for UI changes. The
-  description matches the final diff, and the PR is ready, not a draft.
+  description matches the final diff, and the PR is ready, not a draft. On an
+  Entire trail, `trail-ready.sh` printed `trail: ready` or
+  `trail: open, no approval gate`; quote that line wherever you describe the
+  trail's state, and never call a trail without an approval gate ready.
 - Sol agreed on the current behavior diff (see `sol-loop`), and the
   description has the `Reviewed with sol-loop` line.
 - Required checks are green. Every failure is fixed, or proven to be an
@@ -148,7 +152,8 @@ that you know still needs work from you.
 A bot that only asks for a human review is not a blocker; note it in the
 report. Auto-merge stays off, and the PR stays out of any merge queue. Call
 `unwatch_pull_request`, then stop working: no new commits, no new comments, no
-extra polish. Leave the PR open, ready, and unmerged. Never treat silence as
+extra polish. Leave the PR open, ready (or open with no approval gate), and
+unmerged. Never treat silence as
 permission to merge, and never ask Dhruv to merge something that fails the
 ready check.
 
