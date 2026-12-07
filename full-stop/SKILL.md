@@ -20,7 +20,8 @@ clear request. If he did, everything below applies.
 You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on
 this task's branch. Open or update a real PR, mark a draft ready, and keep its
 description current. On an Entire trail, mark it ready only with
-[trail-ready.sh](../full-send/trail-ready.sh), which skips repos without an approval gate. Preserve unrelated work and stay within scope.
+[trail-ready.sh](../full-send/trail-ready.sh), run from the task's clone; it
+skips repos without an approval gate. Preserve unrelated work and stay within scope.
 
 Never merge, enable auto-merge, enter a merge queue, push to the default
 branch, force-push any other branch, bypass branch protection, or delegate any
