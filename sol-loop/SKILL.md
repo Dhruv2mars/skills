@@ -42,8 +42,9 @@ missing or pre-failing checks in the brief.
 
 ## 2. Start Sol
 
-In T3, call `orchestrator_capabilities`. Pick the latest Sol unless Dhruv
-named a version. Do not hardcode an ID. Record provider, model, and effort
+In T3, call `orchestrator_capabilities`. Select GPT-6.2 Sol at medium
+reasoning effort unless Dhruv specifies otherwise. Use the reported model ID
+and set the effort in `target.options`. Record provider, model, and effort
 only if exposed. Use `delegate_task` every round (`role: "review"`,
 `mode: "async"`). Save `taskId`. New `clientRequestId` per round.
 `childThreadId` is storage, not the next target. Do not use
@@ -56,11 +57,13 @@ ToolSearch
 first.
 
 Fall back only when T3 is unavailable or its calls fail. Inside Codex, use a
-native Sol subagent and keep its ID. Elsewhere, use the Codex CLI. Round 1:
-`codex exec -m <sol-model> -s read-only -C <repo> --json "<brief>"`. Save
+native Sol subagent if it supports the selected model and effort, and keep its ID.
+Otherwise, use the Codex CLI. Round 1:
+`codex exec -m <sol-model> -c model_reasoning_effort=medium -s read-only -C <repo> --json "<brief>"`. Save
 the `thread_id` from the first JSON event. Later rounds:
-`codex exec resume <thread_id> -c sandbox_mode="read-only" "<brief>"`. If no
-route runs Sol, report the blocker. Do not substitute a model.
+`codex exec resume <thread_id> -c model_reasoning_effort=medium -c sandbox_mode="read-only" "<brief>"`.
+Use the requested effort in both commands if Dhruv overrides the default. If no
+route runs Sol at the selected effort, report the blocker.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
 poll or start a second reviewer. Timeout, error, or no reply is not

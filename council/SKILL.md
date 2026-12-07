@@ -16,7 +16,7 @@ and explore new ideas, skip fixes to code being replaced.
 
 Two delegates:
 
-- GPT-6.2 Sol at high effort
+- GPT-6.2 Sol at medium effort
 - Claude Fable 5.2 at medium effort
 
 If Dhruv names other members for this request, use those. If a member is
@@ -33,7 +33,7 @@ In Claude Code, T3 tools are deferred: load them with ToolSearch first.
 
 Without T3, use native subagents for the models your harness runs (keep each
 subagent's ID), and `sol-loop`'s Codex CLI fallback for Sol, with
-`-c model_reasoning_effort=high`. Give each member the effort listed above.
+`-c model_reasoning_effort=medium`. Give each member the effort listed above.
 
 Give each delegate the request and relevant context; children get no history.
 For review or feedback, keep them read-only: no edits, commits, pushes, PR
