@@ -19,12 +19,13 @@ Make the most minimal possible changes to appease the Sol reviewers. Be careful 
 - Stop early if a round returns only nits. Declined nits and comment,
   doc, or format-only fixes need no new round.
 - Rising bar: from round 3 on, only blockers keep the loop going. New
-  shoulds become follow-ups. Sol always finds something; that alone is not
-  a reason to continue.
+  shoulds become follow-ups, not open findings, in steps 4 and 5. Sol
+  always finds something; that alone is not a reason to continue.
 - Step back: if a round finds real problems in code your earlier fixes
-  added, stop patching. Rethink the approach and rewrite it smaller; ask
-  `council` for an approach if you have no better one. Review the rewrite
-  with a full round. It counts toward the budget.
+  added, stop patching. Rethink the approach and rewrite it smaller; if you
+  have no better one, ask `council` once for an approach, not a review.
+  The rewrite takes the next round, if budget remains, with the round 1
+  scope. No budget left: stop as stuck.
 - One reviewer only. Sol must not start subagents or reviewers.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
