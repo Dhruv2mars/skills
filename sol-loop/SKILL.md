@@ -18,11 +18,12 @@ Make the most minimal possible changes to appease the Sol reviewers. Be careful 
 - Extend to 5 only for security, permissions, auth, data loss, or state/concurrency, while a blocker stays open with evidence. Or when the user asks.
 - Stop early if a round returns only nits. Declined nits and comment,
   doc, or format-only fixes need no new round.
-- Rising bar: from round 3 on, only blockers keep the loop going. New
-  shoulds become follow-ups, not open findings, in steps 4 and 5. Sol
+- Rising bar: from round 3 on, only blockers keep the loop going. Any
+  open should becomes a follow-up, not an open finding, in steps 4 and 5. Sol
   always finds something; that alone is not a reason to continue.
-- Step back: if a round finds real problems in code your earlier fixes
-  added, stop patching. Rethink the approach and rewrite it smaller; if you
+- Step back: if a round finds findings that still count under the rising
+  bar in code your earlier fixes added, and budget remains, stop patching.
+  Rethink the approach and rewrite it smaller; if you
   have no better one, ask `council` once for an approach, not a review.
   The rewrite takes the next round, if budget remains, with the round 1
   scope. No budget left: stop as stuck.
@@ -125,7 +126,7 @@ Start one only if budget remains and a blocker or should is open, behavior code 
 
 ## 5. Stop and ship
 
-Agreed: APPROVE, or only nits left, on the current behavior diff, no blocker or should open,
+Agreed: APPROVE, or only nits and follow-ups left, on the current behavior diff, no blocker or should open,
 no concern of your own. Stuck: an item stays disputed after two replies,
 or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end is not approval. An extra round past budget that does not end in
