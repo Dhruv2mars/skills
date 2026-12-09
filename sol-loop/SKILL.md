@@ -35,13 +35,15 @@ Run `git status --short`. Do not stash, discard, or include unrelated
 changes. Limit review to the change paths if they separate cleanly.
 Otherwise stop and ask.
 
-Find the base after `git fetch origin`:
+Find the base with [base.sh](base.sh), run from the change's clone. It
+fetches `origin` quietly and prints one SHA. Put only that output in the
+brief's `Base:`, never text copied from `git fetch` or other output.
 
 - PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
   only if clean. Confirm `HEAD` is the PR head, or ahead only by this
-  change. Base: `git merge-base HEAD origin/<baseRefName>`.
-- Local: `git merge-base HEAD origin/<default-branch>`. No remote: a base
-  the user names, or `HEAD` for uncommitted changes only.
+  change. Base: `base.sh origin/<baseRefName>`.
+- Local: `base.sh origin/<default-branch>`. No remote: `base.sh` with a
+  base the user names, or `HEAD` for uncommitted changes only.
 
 The change is base to working tree in those paths, with untracked files.
 Use one diff command all rounds. State intent and out-of-scope in 1-2
@@ -81,7 +83,7 @@ Round 1 brief (T3 children get no history):
 
 ```
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
-Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks: <results>
+Repo: <abs path> Base: <base.sh output> Intent: <intent> Out of scope: <scope> Checks: <results>
 See: git diff <base> [-- <paths>]; git status --short (read untracked).
 Use $thermo-nuclear-review for correctness and security, and
 $thermo-nuclear-code-quality-review for maintainability, on this diff only
