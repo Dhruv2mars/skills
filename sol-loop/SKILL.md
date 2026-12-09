@@ -35,15 +35,17 @@ Run `git status --short`. Do not stash, discard, or include unrelated
 changes. Limit review to the change paths if they separate cleanly.
 Otherwise stop and ask.
 
-Find the base with [base.sh](base.sh), run from the change's clone. It
+Find the base with [base.sh](base.sh): run it by its path in this skill's
+folder (`<skill dir>/base.sh`), from the change's clone. It
 fetches `origin` quietly and prints one SHA. Put only that output in the
 brief's `Base:`, never text copied from `git fetch` or other output.
 
 - PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
   only if clean. Confirm `HEAD` is the PR head, or ahead only by this
-  change. Base: `base.sh origin/<baseRefName>`.
-- Local: `base.sh origin/<default-branch>`. No remote: `base.sh` with a
-  base the user names, or `HEAD` for uncommitted changes only.
+  change. Base: `<skill dir>/base.sh origin/<baseRefName>`.
+- Local: `<skill dir>/base.sh origin/<default-branch>`. No remote:
+  `base.sh` with a base the user names, or `HEAD` for uncommitted changes
+  only.
 
 The change is base to working tree in those paths, with untracked files.
 Use one diff command all rounds. State intent and out-of-scope in 1-2
