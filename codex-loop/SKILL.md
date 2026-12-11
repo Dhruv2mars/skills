@@ -73,7 +73,8 @@ When a Codex start fails with "You've hit your usage limit", pipe its error
 text (or its `t3_thread_read`) into `<skill dir>/codex-ready.sh --record`, so
 later rounds and other threads see it. A stand-in round counts as a Codex
 round for the budget, agreement, and the verdict line. If Codex is known to
-be back early (credits bought), delete the state file the script names.
+be back early (credits bought), delete its state file,
+`${CODEX_READY_STATE:-~/.local/state/codex-ready/until}`.
 
 Always use T3 when it is available. If T3 tools are not listed, try one
 direct capability call. In Claude Code, T3 tools are deferred: load them with

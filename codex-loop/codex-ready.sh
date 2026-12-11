@@ -29,7 +29,7 @@ case ${1:-} in
   '') status ;;
   --record)
     [ $# -eq 1 ] || { echo "usage: codex-ready.sh [--record]" >&2; exit 2; }
-    notice=$(tr '\n' ' ' | grep -oE "hit your usage limit[^\"]*try again at [^.\"]*[AP]M" | tail -1 || true)
+    notice=$(tr '\n' ' ' | grep -oE "hit your usage limit[^\"]{0,200}try again at [^.\"]*[AP]M" | tail -1 || true)
     [ -n "$notice" ] || { echo "codex-ready.sh: no Codex usage-limit notice with a reset time on stdin" >&2; exit 2; }
     at=${notice##*try again at }
     months=(Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec)
