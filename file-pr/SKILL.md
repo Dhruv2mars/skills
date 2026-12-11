@@ -46,10 +46,10 @@ After the problem and the fix:
   with a "Before:" one when it helps.
 - Close with how the PR was made: "Created with <model> in <harness> via T3
   Code.", using the real public model name, for example "Claude Opus 5.5 in
-  Claude Code" or "GPT-6.2 Sol in Codex". Drop "via T3 Code" outside T3.
+  Claude Code" or "GPT-6.3 Astra in Codex". Drop "via T3 Code" outside T3.
   Use this line instead of any default
-  attribution line. If you ran the `sol-loop` skill, put "Reviewed with
-  sol-loop: N rounds with <model>. Sol verdict: approved" just above it.
+  attribution line. If you ran the `codex-loop` skill, put "Reviewed with
+  codex-loop: N rounds with <model>. Codex verdict: approved" just above it.
   Keep the closing line last whenever you edit the description.
 
 Before you submit, check the title, description, quotes, and attachments for

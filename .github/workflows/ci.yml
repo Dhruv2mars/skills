@@ -37,7 +37,7 @@ jobs:
           exit $fail
       - name: Skills mark a trail ready only through trail-ready.sh
         run: .github/check-trail-ready.sh
-      - name: Review briefs take their base only from sol-loop/base.sh
+      - name: Review briefs take their base only from codex-loop/base.sh
         run: .github/check-review-base.sh
       - name: The mirror's reporter matches the github-mirror template
         run: cmp .github/workflows/report.yml github-mirror/report.yml

@@ -1,6 +1,6 @@
 ---
 name: council
-description: Get review or feedback from a council of two models (GPT-6.2 Sol, Fable 5.2) and loop until they agree. Use when the user says "council".
+description: Get review or feedback from a council of two models (GPT-6.3 Astra, Fable 5.2) and loop until they agree. Use when the user says "council".
 ---
 
 # Council
@@ -16,7 +16,7 @@ and explore new ideas, skip fixes to code being replaced.
 
 Two delegates:
 
-- GPT-6.2 Sol at medium effort
+- GPT-6.3 Astra at low effort
 - Claude Fable 5.2 at medium effort
 
 If Dhruv names other members for this request, use those. If a member is
@@ -32,12 +32,12 @@ profile); use the instance that lists it. Start both in parallel with
 In Claude Code, T3 tools are deferred: load them with ToolSearch first.
 
 Without T3, use native subagents for the models your harness runs (keep each
-subagent's ID), and `sol-loop`'s Codex CLI fallback for Sol, with
-`-c model_reasoning_effort=medium`. Give each member the effort listed above.
+subagent's ID), and `codex-loop`'s Codex CLI fallback for Astra, with
+`-c model_reasoning_effort=low`. Give each member the effort listed above.
 
 Give each delegate the request and relevant context; children get no history.
 For review or feedback, keep them read-only: no edits, commits, pushes, PR
-comments, or subagents. For a code review, scope the change with `sol-loop`
+comments, or subagents. For a code review, scope the change with `codex-loop`
 step 1, then send its round 1 brief and add a line asking for
 `SCORE: <n>/10`. Wait for the notices; do not poll. A timeout, error, or no
 reply is not approval.
@@ -54,12 +54,12 @@ recommended next steps.
 ## Loop
 
 Count each full review pass as one round. A fresh review after fixes starts a
-new round. Check each finding yourself and answer it like `sol-loop` step 3:
+new round. Check each finding yourself and answer it like `codex-loop` step 3:
 smallest fix, or disagree with evidence, or decline as a nit. For later
-rounds, follow `sol-loop` step 4 for each delegate, keeping the SCORE line.
+rounds, follow `codex-loop` step 4 for each delegate, keeping the SCORE line.
 
 If you agree with their recommendations, make the changes and request a fresh
-review after. Continue until both are satisfied. Use `sol-loop`'s round
+review after. Continue until both are satisfied. Use `codex-loop`'s round
 budget and stuck rules; stop early when every delegate returns only nits. Its
 one-reviewer rule does not apply. When `full-send` or `full-stop` is driving,
 ask Dhruv with that skill's "Asking Dhruv" rules.
@@ -79,7 +79,7 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| GPT-6.2 Sol | 8/10 | 10/10 |
+| GPT-6.3 Astra | 8/10 | 10/10 |
 | Claude Fable 5.2 | 7/10 | 9/10 |
 ```
 

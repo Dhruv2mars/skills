@@ -42,8 +42,8 @@ A "full stop" request also carries full-send's testing permission: read
 3. **File the PR** with the `file-pr` skill. Rebase onto the latest default
    branch first. Add one short line to the description that says how you proved
    the change.
-4. **Get it reviewed.** Run the `sol-loop` skill and watch the PR with the
-   `babysit-pr` skill at the same time, so Sol and the repo's AI review bots
+4. **Get it reviewed.** Run the `codex-loop` skill and watch the PR with the
+   `babysit-pr` skill at the same time, so Codex and the repo's AI review bots
    review in parallel. See "Review".
 5. **Hand off** to Dhruv when the ready check passes. See "Ready check and
    handoff".
@@ -53,7 +53,7 @@ If the goal needs several PRs, run steps 2 to 5 for each one, and hand them
 all off together.
 
 Stay active from step 1 to step 6. If you end your turn while checks, bots or
-Sol are pending, the work stops, because nobody will prompt you again. Before
+Codex are pending, the work stops, because nobody will prompt you again. Before
 you end a turn, make sure the next event you need will wake you. See
 `babysit-pr`.
 
@@ -78,18 +78,18 @@ prove a change, you do not have full confidence. Ask Dhruv.
 
 ## Review
 
-Run the `sol-loop` skill on the PR, and keep watching the PR with `babysit-pr`
-while it runs. `sol-loop` owns the review: the rounds, when to push, the
-`Reviewed with sol-loop` line, and when a later change needs another round.
-This skill counts as permission to push once Sol agrees.
+Run the `codex-loop` skill on the PR, and keep watching the PR with `babysit-pr`
+while it runs. `codex-loop` owns the review: the rounds, when to push, the
+`Reviewed with codex-loop` line, and when a later change needs another round.
+This skill counts as permission to push once Codex agrees.
 
-While a Sol round runs, collect bot findings and CI results, but do not edit,
+While a Codex round runs, collect bot findings and CI results, but do not edit,
 push, or rebase. Between rounds, fix real bot findings and CI failures along
-with Sol's findings, so Sol reviews those fixes too. After the loop, keep
+with Codex's findings, so Codex reviews those fixes too. After the loop, keep
 babysitting until the bots and checks settle on the latest commit.
 
 A repo may have no review bots, or its bots may skip the PR (for example
-"does not receive automatic reviews"). Treat those bots as absent. Sol is the
+"does not receive automatic reviews"). Treat those bots as absent. Codex is the
 reviewer then.
 
 ## Delegating
@@ -97,8 +97,8 @@ reviewer then.
 When you hand any of this work to another agent or thread, start its brief with
 "Full stop. Use the full-stop skill." word for word, then give the goal, scope,
 and context. Do not restate, narrow, or extend this skill's rules in the brief.
-Sol review briefs from `sol-loop` are the exception: they stay review-only and
-use `sol-loop`'s own brief.
+Codex review briefs from `codex-loop` are the exception: they stay review-only and
+use `codex-loop`'s own brief.
 
 ## Asking Dhruv
 
@@ -113,7 +113,7 @@ Ask only when you cannot continue alone:
 
 - You cannot prove the change.
 - The ready check cannot pass, and you cannot fix that yourself.
-- Sol and you still disagree on a blocker or should when the loop stops.
+- Codex and you still disagree on a blocker or should when the loop stops.
 - The next step is outside "Authority": deleting data, touching production
   when the request is not itself production work, changing things outside the
   repo, or closing a PR.
@@ -140,8 +140,8 @@ that you know still needs work from you.
   Entire trail, `trail-ready.sh` printed `trail: ready` or
   `trail: open, no approval gate`; quote that line wherever you describe the
   trail's state, and never call a trail without an approval gate ready.
-- Sol agreed on the current behavior diff (see `sol-loop`), and the
-  description has the `Reviewed with sol-loop` line.
+- Codex agreed on the current behavior diff (see `codex-loop`), and the
+  description has the `Reviewed with codex-loop` line.
 - Required checks are green. Every failure is fixed, or proven to be an
   infrastructure flake by a passing rerun.
 - Review bots that actually reviewed have finished, and each finding is fixed
@@ -164,6 +164,6 @@ Keep it short:
 
 - PR link, final head, and GitHub's mergeable state.
 - Proof, in a line or two.
-- Sol: rounds and verdict. Bots and checks: one line each.
+- Codex: rounds and verdict. Bots and checks: one line each.
 - Decisions made for Dhruv, as bullets, or "none".
 - That you stopped watching and did not merge.

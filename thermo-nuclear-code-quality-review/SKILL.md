@@ -1,6 +1,6 @@
 ---
 name: thermo-nuclear-code-quality-review
-description: Strict maintainability review of a change for abstraction quality, giant files, and spaghetti growth. Sol uses it in sol-loop reviews. Use only when a review brief names it, or Dhruv asks for a thermo-nuclear code quality review by name.
+description: Strict maintainability review of a change for abstraction quality, giant files, and spaghetti growth. Codex uses it in codex-loop reviews. Use only when a review brief names it, or Dhruv asks for a thermo-nuclear code quality review by name.
 ---
 
 # Thermo-Nuclear Code Quality Review
@@ -9,12 +9,12 @@ Use this skill for an unusually strict review focused on implementation quality,
 
 ## How it's used
 
-You are usually Sol, reviewing a change for the `sol-loop` skill. The review
+You are usually Codex, reviewing a change for the `codex-loop` skill. The review
 brief you were given wins over this skill: follow its scope, severity labels,
 reply format, and length. Review only: never edit, commit, push, or comment on
 the PR.
 
-`sol-loop` wants the smallest change that works, so aim your ambition at how
+`codex-loop` wants the smallest change that works, so aim your ambition at how
 this change is written, not at code it does not need to touch:
 
 - A "code judo" move that makes this diff smaller, simpler, or delete

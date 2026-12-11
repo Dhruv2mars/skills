@@ -6,18 +6,18 @@ My agent skills for Claude Code and Codex.
 
 | Skill | What it does |
 | --- | --- |
-| `full-send` | On "full send", the agent finishes the work, files the PR, gets it reviewed by Sol and the review bots, gets CI green, and merges it. |
+| `full-send` | On "full send", the agent finishes the work, files the PR, gets it reviewed by Codex and the review bots, gets CI green, and merges it. |
 | `full-stop` | Same as `full-send`, but it stops before merging so I can merge. |
-| `sol-loop` | GPT-6.2 Sol reviews at medium effort with a default budget of 3 rounds. |
-| `council` | GPT-6.2 Sol and Fable 5.2 review the change in parallel, and the agent loops until both agree. |
+| `codex-loop` | GPT-6.3 Astra reviews at low effort with a default budget of 3 rounds. |
+| `council` | GPT-6.3 Astra and Fable 5.2 review the change in parallel, and the agent loops until both agree. |
 | `takeover` | Continues someone else's PR, branch, or agent thread. |
 | `modernize` | Rebases an old PR and decides if it should still exist. |
 | `file-pr` | Opens a short PR. |
 | `file-upload` | Adds before/after screenshots and a screen recording to a PR with `gh --attach`. |
 | `babysit-pr` | Watches a PR through CI and review until it can merge. |
 | `leaving-pr-comments` | Formats the PR comments an agent posts for me. |
-| `thermo-nuclear-review` | Sol's checklist for bugs, breaking changes, and security issues during `sol-loop`. |
-| `thermo-nuclear-code-quality-review` | Sol's checklist for maintainability during `sol-loop`. |
+| `thermo-nuclear-review` | Codex's checklist for bugs, breaking changes, and security issues during `codex-loop`. |
+| `thermo-nuclear-code-quality-review` | Codex's checklist for maintainability during `codex-loop`. |
 | `postplan` | Publishes an HTML page to Postplan and returns the link. |
 | `npm-release` | Releases an npm package that ships binaries through GitHub Releases. |
 | `github-mirror` | Puts an Entire repo on its public GitHub mirror, with free Actions CI reported back to Entire trails. |
@@ -36,7 +36,7 @@ into every Claude config dir you run (`~/.claude`, and any `CLAUDE_CONFIG_DIR`
 profile such as `~/.claude-work`):
 
 ```sh
-for s in full-send full-stop sol-loop council takeover modernize file-pr file-upload babysit-pr leaving-pr-comments postplan github-mirror ci-gh; do
+for s in full-send full-stop codex-loop council takeover modernize file-pr file-upload babysit-pr leaving-pr-comments postplan github-mirror ci-gh; do
   ln -sfn ~/.agents/skills/$s ~/.claude/skills/$s
 done
 ```
@@ -48,5 +48,5 @@ Run `git pull` to update every linked skill.
 
 ## Credit
 
-- `full-send`, `full-stop`, `sol-loop`, `takeover`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` are rebuilt from skills Theo Browne ([@t3dotgg](https://github.com/t3dotgg)) showed on stream. `council` and `modernize` come from his [tstack](https://github.com/t3dotgg/tstack). Synced with tstack through [`11e37a7`](https://github.com/t3dotgg/tstack/commit/11e37a7) (2026-11-11); diff `skills/` from there to catch up. `file-upload` started from his idea and was redesigned.
+- `full-send`, `full-stop`, `codex-loop`, `takeover`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` are rebuilt from skills Theo Browne ([@t3dotgg](https://github.com/t3dotgg)) showed on stream. `council` and `modernize` come from his [tstack](https://github.com/t3dotgg/tstack). Synced with tstack through [`11e37a7`](https://github.com/t3dotgg/tstack/commit/11e37a7) (2026-11-11); diff `skills/` from there to catch up. `file-upload` started from his idea and was redesigned.
 - The thermo-nuclear pair comes from Cursor's [cursor/plugins](https://github.com/cursor/plugins/tree/main/thermos/skills).

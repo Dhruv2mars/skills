@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prints the review base for sol-loop's brief: the merge base of HEAD and <ref>, as exactly one 40-hex SHA, or exits
+# Prints the review base for codex-loop's brief: the merge base of HEAD and <ref>, as exactly one 40-hex SHA, or exits
 # non-zero. The brief's `Base:` takes only this output: the RTK hook rewrites `git fetch` output to "ok fetched", and
 # briefs copied from it carried "Base: ok fetched <sha>". Run it from the change's clone. An origin/<branch> ref is
 # fetched first, quietly.

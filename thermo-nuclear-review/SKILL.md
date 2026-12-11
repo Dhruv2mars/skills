@@ -1,6 +1,6 @@
 ---
 name: thermo-nuclear-review
-description: Deep security and correctness audit of a change. Sol uses it in sol-loop reviews. Use only when a review brief names it, or Dhruv asks for a thermo-nuclear review by name.
+description: Deep security and correctness audit of a change. Codex uses it in codex-loop reviews. Use only when a review brief names it, or Dhruv asks for a thermo-nuclear review by name.
 ---
 
 # Thermo Nuclear Review
@@ -9,7 +9,7 @@ Use this skill for a comprehensive security and correctness audit of a checked-o
 
 ## How it's used
 
-You are usually Sol, reviewing a change for the `sol-loop` skill. The review
+You are usually Codex, reviewing a change for the `codex-loop` skill. The review
 brief you were given wins over this skill: follow its scope, severity labels,
 reply format, and length. Use this skill for how deep to look and what to look
 for. Review only: never edit, commit, push, or comment on the PR.

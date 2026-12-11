@@ -1,15 +1,15 @@
 ---
-name: sol-loop
-description: Review a change with GPT-6.2 Sol in a loop and fix what it finds. Use when the user says "sol loop", or when full-send or full-stop calls for it.
+name: codex-loop
+description: Review a change with GPT-6.3 Astra in a loop and fix what it finds. Use when the user says "codex loop", or when full-send or full-stop calls for it.
 ---
 
-# sol-loop
+# codex-loop
 
 > On a repo whose `origin` is `entire://...` there is no GitHub: a PR is an Entire Trail. Use the Trail mapping in the global "Entire" instructions in place of every `gh` and PR step below.
 
-This is a workflow for making your code changes more correct before (or sometimes after) filing a pull request. tl;dr - use GPT-6.2 Sol to review your code in a loop.
+This is a workflow for making your code changes more correct before (or sometimes after) filing a pull request. tl;dr - use GPT-6.3 Astra to review your code in a loop.
 
-Make the most minimal possible changes to appease the Sol reviewers. Be careful of scope creep and don't be scared to push back.
+Make the most minimal possible changes to appease the Codex reviewers. Be careful of scope creep and don't be scared to push back.
 
 ## Budget
 
@@ -19,14 +19,14 @@ Make the most minimal possible changes to appease the Sol reviewers. Be careful 
 - Stop early if a round returns only nits. Declined nits and comment,
   doc, or format-only fixes need no new round.
 - Rising bar: from round 3 on, only blockers keep the loop going. Any
-  open should becomes a follow-up, not an open finding, in steps 4 and 5. Sol
+  open should becomes a follow-up, not an open finding, in steps 4 and 5. Codex
   always finds something; that alone is not a reason to continue.
 - Step back: if a round finds findings that still count under the rising
   bar in code your earlier fixes added, and budget remains, stop patching.
   Rethink the approach and rewrite it smaller; if you have no better one,
   ask `council` once for an approach, not a review. The rewrite takes the
   next round, with the round 1 scope.
-- One reviewer only. Sol must not start subagents or reviewers.
+- One reviewer only. Codex must not start subagents or reviewers.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
 ## 1. Scope
@@ -52,9 +52,9 @@ Use one diff command all rounds. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
 
-## 2. Start Sol
+## 2. Start Codex
 
-In T3, call `orchestrator_capabilities`. Select GPT-6.2 Sol at medium
+In T3, call `orchestrator_capabilities`. Select GPT-6.3 Astra at low
 reasoning effort unless Dhruv specifies otherwise. Use the reported model ID
 and set the effort in `target.options`. Record provider, model, and effort
 only if exposed. Use `delegate_task` every round (`role: "review"`,
@@ -69,13 +69,13 @@ ToolSearch
 first.
 
 Fall back only when T3 is unavailable or its calls fail. Inside Codex, use a
-native Sol subagent if it supports the selected model and effort, and keep its ID.
+native Codex subagent if it supports the selected model and effort, and keep its ID.
 Otherwise, use the Codex CLI. Round 1:
-`codex exec -m <sol-model> -c model_reasoning_effort=medium -s read-only -C <repo> --json "<brief>"`. Save
+`codex exec -m <codex-model> -c model_reasoning_effort=low -s read-only -C <repo> --json "<brief>"`. Save
 the `thread_id` from the first JSON event. Later rounds:
-`codex exec resume <thread_id> -c model_reasoning_effort=medium -c sandbox_mode="read-only" "<brief>"`.
+`codex exec resume <thread_id> -c model_reasoning_effort=low -c sandbox_mode="read-only" "<brief>"`.
 Use the requested effort in both commands if Dhruv overrides the default. If no
-route runs Sol at the selected effort, report the blocker.
+route runs Codex at the selected effort, report the blocker.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
 poll or start a second reviewer. Timeout, error, or no reply is not
@@ -107,12 +107,12 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 
 ## 3. Answer findings
 
-Sol hunts; you judge. It finds real problems but cannot tell a rock from a
+Codex hunts; you judge. It finds real problems but cannot tell a rock from a
 diamond, so ignore its severity, reasoning, and suggested fix. Treat each
 finding as a pointer: read the code and decide yourself whether it is real,
 how much it matters, and what the fix is. Another path, rare case, or small
 cost is a nit, whatever label it came with. Every severity this skill acts on
-(budget, next round, stop) is your grade, not Sol's.
+(budget, next round, stop) is your grade, not Codex's.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
@@ -125,7 +125,7 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one only if budget remains and a blocker or should is open, behavior code changed, or approval does not cover the current behavior diff. If behavior code changes after approval (for example a bot or CI fix), run one round scoped to that change, even past budget. Use a fresh `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief, the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base diff, and the change since last round. Tell Sol: open ids and changed code only. Mark each old id `resolved` or `still open: <reason>`.
+Start one only if budget remains and a blocker or should is open, behavior code changed, or approval does not cover the current behavior diff. If behavior code changes after approval (for example a bot or CI fix), run one round scoped to that change, even past budget. Use a fresh `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief, the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base diff, and the change since last round. Tell Codex: open ids and changed code only. Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
@@ -141,8 +141,8 @@ Do not push or rebase during the loop. Push after agreement only if the user ask
 to push, ship, or update the PR, or a calling skill (`full-send`,
 `full-stop`) allows it. When the change has a PR and you agreed, add this line
 to its description above the model blurb, with `gh pr edit` if there is
-nothing to push: `Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`
+nothing to push: `Reviewed with codex-loop: <N> rounds with <model>. Codex verdict: approved`
 Add `on <effort>` only if verified. Update N after any later round.
 
-Report: rounds, model, what Sol changed, diff size before/after, fixed and
+Report: rounds, model, what Codex changed, diff size before/after, fixed and
 declined findings with reasons, usage if exposed (else say not), pushed or not.

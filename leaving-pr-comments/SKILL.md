@@ -22,8 +22,8 @@ Actual comment starts here.
 ```
 
 Replace `<model>` with the public name of the model that wrote the comment,
-for example "Claude Opus 5.5" or "GPT-6.2 Sol". Never use a model ID or slug
-such as `claude-opus-5-5` or `gpt-6.2-sol`.
+for example "Claude Opus 5.5" or "GPT-6.3 Astra". Never use a model ID or slug
+such as `claude-opus-5-5` or `gpt-6.3-astra`.
 
 Keep the attribution inside the note and the reply outside it. Add no
 horizontal rule, heading, signature, or second attribution. Use this format
