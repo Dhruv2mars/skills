@@ -39,6 +39,10 @@ jobs:
         run: .github/check-trail-ready.sh
       - name: Review briefs take their base only from codex-loop/base.sh
         run: .github/check-review-base.sh
+      - name: Skills check Codex quota with codex-loop/codex-ready.sh before starting it
+        run: .github/check-codex-ready.sh
+      - name: codex-ready.sh and its lint catch the usage-limit notices they were built for
+        run: .github/test-codex-ready.sh
       - name: The mirror's reporter matches the github-mirror template
         run: cmp .github/workflows/report.yml github-mirror/report.yml
       - name: Workflows and the template lint clean

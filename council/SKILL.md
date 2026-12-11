@@ -20,11 +20,15 @@ Two delegates:
 - Claude Fable 5.2 at medium effort
 
 If Dhruv names other members for this request, use those. If a member is
-unavailable, report it instead of substituting.
+unavailable, report it instead of substituting. Codex being out is the
+exception: when `codex-ready.sh` says so, Fable reviews alone that round and
+the results table shows `out` for Astra. Do not ask Dhruv.
 
 ## Start them
 
-In T3, call `orchestrator_capabilities` and find each model. A model may be
+In T3, call `orchestrator_capabilities` and find each model. Before each
+round, run `codex-ready.sh` from `codex-loop` (its step 2 Preflight); start
+Astra only when it prints `codex: ready`. A model may be
 offered by only one provider instance (Fable can sit on a second Claude
 profile); use the instance that lists it. Start both in parallel with
 `delegate_task` (`role: "review"`, `mode: "async"`), each member's effort in
@@ -32,7 +36,7 @@ profile); use the instance that lists it. Start both in parallel with
 In Claude Code, T3 tools are deferred: load them with ToolSearch first.
 
 Without T3, use native subagents for the models your harness runs (keep each
-subagent's ID), and `codex-loop`'s Codex CLI fallback for Astra, with
+subagent's ID), and, after `codex-ready.sh`, `codex-loop`'s Codex CLI fallback for Astra, with
 `-c model_reasoning_effort=low`. Give each member the effort listed above.
 
 Give each delegate the request and relevant context; children get no history.

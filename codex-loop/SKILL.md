@@ -57,10 +57,21 @@ missing or pre-failing checks in the brief.
 In T3, call `orchestrator_capabilities`. Select GPT-6.3 Astra at low
 reasoning effort unless Dhruv specifies otherwise. Use the reported model ID
 and set the effort in `target.options`. Record provider, model, and effort
-only if exposed. Use `delegate_task` every round (`role: "review"`,
+only if exposed. Run `codex-ready.sh` (see Preflight) before each round, then
+use `delegate_task` every round (`role: "review"`,
 `mode: "async"`). Save `taskId`. New `clientRequestId` per round.
 `childThreadId` is storage, not the next target. Do not use
 `t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.
+
+Preflight: run [codex-ready.sh](codex-ready.sh) by its path in this skill's
+folder before every Codex start, on any route. It spends no quota: it reads
+the last usage-limit notice recorded on this machine. `codex: ready` means
+start Codex. `codex: out until <time>` means run that round on the stand-in,
+Claude Fable 5.2 at medium effort, with the same brief; do not ask Dhruv.
+Name the stand-in in the ledger, the report, and the `Reviewed with` line.
+When a Codex start fails with "You've hit your usage limit", pipe its error
+text (or its `t3_thread_read`) into `<skill dir>/codex-ready.sh --record`, so
+later rounds and other threads see it.
 
 Always use T3 when it is available. If T3 tools are not listed, try one
 direct capability call. In Claude Code, T3 tools are deferred: load them with
@@ -68,7 +79,8 @@ ToolSearch
 (`select:mcp__t3-code__orchestrator_capabilities,mcp__t3-code__delegate_task`)
 first.
 
-Fall back only when T3 is unavailable or its calls fail. Inside Codex, use a
+Fall back only when T3 is unavailable or its calls fail. Run
+`codex-ready.sh` first on this route too. Inside Codex, use a
 native Codex subagent if it supports the selected model and effort, and keep its ID.
 Otherwise, use the Codex CLI. Round 1:
 `codex exec -m <codex-model> -c model_reasoning_effort=low -s read-only -C <repo> --json "<brief>"`. Save
@@ -79,7 +91,11 @@ route runs Codex at the selected effort, report the blocker.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
 poll or start a second reviewer. Timeout, error, or no reply is not
-approval. On failure, cancel, verify stop, restart with the ledger.
+approval. A review that fails on the usage limit is paused, not dead: T3
+resumes it after the reset, so another start is a duplicate. Record the
+notice with `codex-ready.sh --record`, `task_cancel` the paused task, verify
+it stopped, and restart the round on the stand-in. On any other failure,
+cancel, verify stop, restart with the ledger.
 
 Round 1 brief (T3 children get no history):
 
@@ -125,7 +141,7 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one only if budget remains and a blocker or should is open, behavior code changed, or approval does not cover the current behavior diff. If behavior code changes after approval (for example a bot or CI fix), run one round scoped to that change, even past budget. Use a fresh `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief, the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base diff, and the change since last round. Tell Codex: open ids and changed code only. Mark each old id `resolved` or `still open: <reason>`.
+Start one only if budget remains and a blocker or should is open, behavior code changed, or approval does not cover the current behavior diff. If behavior code changes after approval (for example a bot or CI fix), run one round scoped to that change, even past budget. Run `codex-ready.sh` again, then use a fresh `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief, the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base diff, and the change since last round. Tell Codex: open ids and changed code only. Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 

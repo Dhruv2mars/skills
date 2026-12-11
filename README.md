@@ -8,7 +8,7 @@ My agent skills for Claude Code and Codex.
 | --- | --- |
 | `full-send` | On "full send", the agent finishes the work, files the PR, gets it reviewed by Codex and the review bots, gets CI green, and merges it. |
 | `full-stop` | Same as `full-send`, but it stops before merging so I can merge. |
-| `codex-loop` | GPT-6.3 Astra reviews at low effort with a default budget of 3 rounds. |
+| `codex-loop` | GPT-6.3 Astra reviews at low effort with a default budget of 3 rounds. `codex-ready.sh` checks Codex's usage limit first; Fable 5.2 stands in while it is out. |
 | `council` | GPT-6.3 Astra and Fable 5.2 review the change in parallel, and the agent loops until both agree. |
 | `takeover` | Continues someone else's PR, branch, or agent thread. |
 | `modernize` | Rebases an old PR and decides if it should still exist. |
