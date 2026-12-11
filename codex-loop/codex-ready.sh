@@ -5,7 +5,7 @@
 #   codex-ready.sh --record   reads text with a Codex usage-limit notice on stdin (a failed delegate's error, or a
 #                             whole thread read), stores the last notice's reset time, then prints the same status
 # It parses both notice forms: "try again at Dec 15th, 2026 12:54 PM." and "try again at 9:12 AM." (the next such
-# clock time after it is recorded). State: $CODEX_READY_STATE, default ~/.local/state/codex-ready/until.
+# clock time nearest to when it is recorded). State: $CODEX_READY_STATE, default ~/.local/state/codex-ready/until.
 # $CODEX_READY_NOW (epoch seconds) stands in for the clock in tests. Exit 2: bad usage or no notice found.
 set -euo pipefail
 state=${CODEX_READY_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/codex-ready/until}
@@ -29,7 +29,7 @@ case ${1:-} in
   '') status ;;
   --record)
     [ $# -eq 1 ] || { echo "usage: codex-ready.sh [--record]" >&2; exit 2; }
-    notice=$(grep -oE "hit your usage limit[^\"]*try again at [^.\"]*[AP]M" | tail -1 || true)
+    notice=$(tr '\n' ' ' | grep -oE "hit your usage limit[^\"]*try again at [^.\"]*[AP]M" | tail -1 || true)
     [ -n "$notice" ] || { echo "codex-ready.sh: no Codex usage-limit notice with a reset time on stdin" >&2; exit 2; }
     at=${notice##*try again at }
     months=(Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec)
@@ -41,7 +41,8 @@ case ${1:-} in
     elif [[ $at =~ ^([0-9]{1,2}):([0-9]{2})\ ([AP]M)$ ]]; then
       hm="$(hour24 "${BASH_REMATCH[1]}" "${BASH_REMATCH[3]}"):${BASH_REMATCH[2]}"
       until=$(epoch "$(day_of "$now") $hm")
-      [ "$until" -gt "$now" ] || until=$(epoch "$(day_of $((now + 86400))) $hm")
+      # The nearest such time: a notice read a few hours late has already reset, not reset tomorrow.
+      [ $((now - until)) -le 43200 ] || until=$(epoch "$(day_of $((now + 86400))) $hm")
     else
       echo "codex-ready.sh: cannot read the reset time in: $at" >&2; exit 2
     fi

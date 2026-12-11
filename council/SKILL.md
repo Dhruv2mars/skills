@@ -22,7 +22,9 @@ Two delegates:
 If Dhruv names other members for this request, use those. If a member is
 unavailable, report it instead of substituting. Codex being out is the
 exception: when `codex-ready.sh` says so, Fable reviews alone that round and
-the results table shows `out` for Astra. Do not ask Dhruv.
+the results table shows `out` for Astra. If Astra fails on the usage limit
+mid-round, record it and `task_cancel` it as in `codex-loop` step 2, and
+show `out`. Do not ask Dhruv.
 
 ## Start them
 

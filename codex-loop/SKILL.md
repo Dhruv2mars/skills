@@ -71,7 +71,9 @@ Claude Fable 5.2 at medium effort, with the same brief; do not ask Dhruv.
 Name the stand-in in the ledger, the report, and the `Reviewed with` line.
 When a Codex start fails with "You've hit your usage limit", pipe its error
 text (or its `t3_thread_read`) into `<skill dir>/codex-ready.sh --record`, so
-later rounds and other threads see it.
+later rounds and other threads see it. A stand-in round counts as a Codex
+round for the budget, agreement, and the verdict line. If Codex is known to
+be back early (credits bought), delete the state file the script names.
 
 Always use T3 when it is available. If T3 tools are not listed, try one
 direct capability call. In Claude Code, T3 tools are deferred: load them with

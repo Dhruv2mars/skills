@@ -26,6 +26,7 @@ CODEX_READY_NOW=$(at '2026-12-15 12:54') expect 0 "codex: ready" "$ready"
 expect 1 "codex: out until Dec 11 2026 9:12 AM" record "$(at '2026-12-11 05:00')" "$fx/time-only.txt"
 expect 1 "codex: out until Dec 12 2026 9:12 AM" record "$(at '2026-12-11 23:00')" "$fx/time-only.txt"
 CODEX_READY_NOW=$(at '2026-12-12 09:12') expect 0 "codex: ready" "$ready"
+expect 0 "codex: ready" record "$(at '2026-12-12 10:00')" "$fx/time-only.txt"
 expect 2 "no Codex usage-limit notice" record "$(at '2026-12-12 05:00')" "$fx/skill-before.md"
 
 expect 1 "run codex-loop/codex-ready.sh before starting Codex" .github/check-codex-ready.sh "$fx/skill-before.md"
