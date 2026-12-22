@@ -22,28 +22,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Every skill has frontmatter naming its folder and a description
-        shell: bash
-        run: |
-          set -euo pipefail
-          fail=0
-          for f in */SKILL.md; do
-            dir=${f%/SKILL.md}
-            head -1 "$f" | grep -qx -- '---' || { echo "::error file=$f::must start with --- frontmatter"; fail=1; continue; }
-            fm=$(awk 'NR == 1 { next } /^---$/ { exit } { print }' "$f")
-            grep -qx "name: $dir" <<<"$fm" || { echo "::error file=$f::frontmatter needs 'name: $dir'"; fail=1; }
-            grep -q '^description: .\{20,\}' <<<"$fm" || { echo "::error file=$f::frontmatter needs a description"; fail=1; }
-          done
-          exit $fail
-      - name: Skills mark a trail ready only through trail-ready.sh
-        run: .github/check-trail-ready.sh
-      - name: Review briefs take their base only from codex-loop/base.sh
-        run: .github/check-review-base.sh
-      - name: Skills check Codex quota with codex-loop/codex-ready.sh before starting it
-        run: .github/check-codex-ready.sh
-      - name: codex-ready.sh and its lint catch the usage-limit notices they were built for
-        run: .github/test-codex-ready.sh
-      - name: The mirror's reporter matches the github-mirror template
-        run: cmp .github/workflows/report.yml github-mirror/report.yml
+      - name: Skill, lint and template checks (the pre-push hook runs the same script)
+        run: .github/run-checks.sh
       - name: Workflows and the template lint clean
         run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.7 -color .github/workflows/ci.yml .github/workflows/report.yml github-mirror/report.yml

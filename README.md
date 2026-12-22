@@ -56,6 +56,10 @@ instead of cloning it, so it never goes stale.
 
 Run `git pull` to update every linked skill.
 
+In a clone you push from, run `.github/install-pre-push.sh` once. It adds a
+pre-push hook, after Entire's own, that refuses a commit failing the checks CI
+runs (`.github/run-checks.sh`; actionlint runs only in CI).
+
 ## Credit
 
 - `unslop`, `reframe`, `sharpen`, `reflect`, `correct`, `no-prose`, `create-verification-skill` and `maintain-verification-skill` come from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills). `reframe` and `sharpen` match [`aa9d1df`](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb) with model invocation enabled. The verification pair follows [`559923e`](https://github.com/cursor/plugins/commit/559923e0c8236ab1ca43d0ccf56a634248053548), adapted for any harness.
