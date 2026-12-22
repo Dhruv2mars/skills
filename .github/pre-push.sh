@@ -3,6 +3,7 @@
 # Refuses a push whose commit fails the checks CI runs: agents pushed 437046d and d268f2e to main with a failing check
 # and reported both as verified. Checks a clean export of each pushed commit, not the working tree.
 set -euo pipefail
+legacy=$(cd "$(dirname "$0")" && pwd)/skills-checks
 zero=$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 fail=0
@@ -21,13 +22,9 @@ while read -r _ sha ref _; do
     # shellcheck disable=SC2046 # one variable name per word
     unset $(git rev-parse --local-env-vars)
     cd "$dir"
-    if [ -f .github/run-checks.sh ]; then exec .github/run-checks.sh; fi
-    # A commit from before run-checks.sh: run the check scripts it has
-    rc=0
-    for c in .github/check-*.sh .github/test-*.sh; do
-      [ ! -f "$c" ] || out=$("$c" 2>&1) || { printf '%s\n' "$out"; rc=1; }
-    done
-    exit $rc
+    # A commit from before run-checks.sh gets the installed copy of it and of the checks that were inline in ci.yml
+    if [ ! -f .github/run-checks.sh ]; then mkdir -p .github && cp "$legacy"/* .github/ || exit 1; fi
+    exec .github/run-checks.sh
   ) >"$dir.log" 2>&1 </dev/null; then
     cat "$dir.log" >&2
     echo "pre-push: $sha fails the checks CI runs, so $ref was not pushed. Fix it, commit, and push again." >&2
