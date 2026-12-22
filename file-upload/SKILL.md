@@ -19,7 +19,7 @@ Capture matching before and after images and record interactions when useful. Ch
 - Use computer use to drive whatever changed: a web page in its own
   window of the browser your global instructions allow, a desktop app, or a CLI
   in a terminal.
-- Save the media with macOS `screencapture` on that one window. It captures at
+- On macOS, save the media with `screencapture` on that one window. It captures at
   the screen's real resolution, even when other windows cover it. Find the
   window's id and size:
 
@@ -35,6 +35,16 @@ Capture matching before and after images and record interactions when useful. Ch
   `screencapture -x -o -v -l<id> demo.mov &`, do the steps with computer use,
   and stop it with `kill -INT` on that process. Don't add `-V`: a recording
   with a time limit ignores the stop and runs to the end.
+- On Linux with an X11 desktop, use `scrot` on that one window. It captures the
+  window even when others cover it:
+
+  ```bash
+  id=$(xdotool search --onlyvisible --name 'Window title' | tail -1)
+  scrot -o -w "$id" after.png
+  ```
+
+  Set `DISPLAY` first when the shell has none. If the machine has no screen
+  recorder, show an interaction as one still per step.
 - Only the app on screen: no other tabs, no secrets, tokens, `.env` values or
   private data.
 

@@ -74,11 +74,10 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - Add one focused test that fails without the fix, when the behavior has none
   and the repo has a test setup.
 - For UI and runtime behavior, run the app and look at the change. Green mocked
-  tests do not prove that the user experience works. Use the harness's own
-  browser (T3's `preview_*` tools), or the external browser your global
-  instructions allow, through computer use. No headless browser or Playwright
-  unless those instructions allow it. Attach screenshots with the
-  `file-upload` skill.
+  tests do not prove that the user experience works. Use only the browser and
+  computer-use routes your global instructions allow on this machine; that
+  covers the harness's own browser (T3's `preview_*` tools), headless browsers
+  and Playwright too. Attach screenshots with the `file-upload` skill.
 
 Clean up only what you created, by exact path. When you cannot find a way to
 prove a change, you do not have full confidence. Ask Dhruv.
