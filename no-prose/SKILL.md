@@ -1,9 +1,9 @@
 ---
 name: no-prose
-description: "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose."
+description: "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use when agent instructions, rules or skills need auditing, trimming or cleanup, when agents keep ignoring a written rule, or for /no-prose."
 ---
 
-For a review or proposal request, report recommendations only. Skip edits, commits and experiments unless requested.
+For a review or proposal request, or when you start this on your own, report recommendations only. Skip edits, commits and experiments unless requested.
 
 # No prose
 
@@ -13,7 +13,7 @@ Scope defaults to the repository root, or to the directories and files the calle
 
 ## 1. Inventory and classify
 
-List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
+List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, rules and skills folders such as `.claude/rules/**`, `.claude/skills/**` and `.agents/skills/**`, and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
 
 ## 2. Enforce first and delete dead prose
 

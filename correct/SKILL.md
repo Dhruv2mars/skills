@@ -1,9 +1,9 @@
 ---
 name: correct
-description: "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Use for /correct."
+description: "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Use when a user repeats a correction, when the same mistake turns up again in code or review, or for /correct."
 ---
 
-For a review or proposal request, report recommendations only. Skip edits, commits and experiments unless requested.
+For a review or proposal request, report recommendations only. Skip edits, commits and experiments unless requested. When you start this on your own, finish the current task, fix only the mistake at hand and propose the rest.
 
 # Correct
 
