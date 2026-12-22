@@ -62,7 +62,8 @@ work is still needed or when dropping is a borderline call.
      `--force-with-lease` against the pre-rebase head SHA. In enrolled clones use
      `git ship --force-with-lease=refs/heads/<branch>:<sha> origin HEAD:refs/heads/<branch>`.
    - With no PR yet, rebase a clean local task branch onto latest base and leave
-     dirty edits untouched.
+     dirty edits untouched. If the branch is already on the remote, push the
+     rebase the same way so the two match. Otherwise keep it local.
 2. **ELI5:** Leave the thread unsettled and summarize in plain English so the
    user can scan it in 15 seconds (no commit logs or diff play-by-play):
    - **What this is:** one sentence on the problem and why it still matters.
