@@ -5,28 +5,20 @@ description: Review a change with GPT-6.3 Astra in a loop and fix what it finds.
 
 # codex-loop
 
-> On a repo whose `origin` is `entire://...` there is no GitHub: a PR is an Entire Trail. Use the Trail mapping in the global "Entire" instructions in place of every `gh` and PR step below.
+> For Entire origins and enrolled mirrors, use the [Entire workflow](../file-pr/entire.md) in place of GitHub operations below.
 
-This is a workflow for making your code changes more correct before (or sometimes after) filing a pull request. tl;dr - use GPT-6.3 Astra to review your code in a loop.
-
-Make the most minimal possible changes to appease the Codex reviewers. Be careful of scope creep and don't be scared to push back.
+Use one independent reviewer at a time. Check the reasoning and evidence behind each finding. Fix real problems within scope and explain disagreements.
 
 ## Budget
 
 - Default: 3 rounds total. Round 1 is full. Later rounds check only
   changed code and open findings.
 - Extend to 5 only for security, permissions, auth, data loss, or state/concurrency, while a blocker stays open with evidence. Or when the user asks.
-- Stop early if a round returns only nits. Declined nits and comment,
+- Stop early if only nits remain on the current behavior diff. Declined nits and comment,
   doc, or format-only fixes need no new round.
-- Rising bar: from round 3 on, only blockers keep the loop going. Any
-  open should becomes a follow-up, not an open finding, in steps 4 and 5. Codex
-  always finds something; that alone is not a reason to continue.
-- Step back: if a round finds findings that still count under the rising
-  bar in code your earlier fixes added, and budget remains, stop patching.
-  Rethink the approach and rewrite it smaller; if you have no better one,
-  ask `council` once for an approach, not a review. The rewrite takes the
-  next round, with the round 1 scope.
-- One reviewer only. Codex must not start subagents or reviewers.
+- From round 3 on, only blockers extend the loop. Track remaining `should` findings as follow-ups and explain deferrals.
+- If your fixes introduce further material findings, reconsider the approach. Ask `council` once for advice if needed. Review a rewrite with the original scope within the remaining budget.
+- Reviewers must not start subagents or other reviewers.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
 ## 1. Scope
@@ -40,7 +32,8 @@ folder (`<skill dir>/base.sh`), from the change's clone. It
 fetches `origin` quietly and prints one SHA. Put only that output in the
 brief's `Base:`, never text copied from `git fetch` or other output.
 
-- PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
+- Entire: use the shared workflow to confirm the change head and base branch. Run `<skill dir>/base.sh origin/<baseRefName>`.
+- GitHub: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
   only if clean. Confirm `HEAD` is the PR head, or ahead only by this
   change. Base: `<skill dir>/base.sh origin/<baseRefName>`.
 - Local: `<skill dir>/base.sh origin/<default-branch>`. No remote:
@@ -48,16 +41,13 @@ brief's `Base:`, never text copied from `git fetch` or other output.
   only.
 
 The change is base to working tree in those paths, with untracked files.
-Use one diff command all rounds. State intent and out-of-scope in 1-2
+Keep the diff scope consistent across rounds. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
 
 ## 2. Start Codex
 
-In T3, call `orchestrator_capabilities`. Select GPT-6.3 Astra at low
-reasoning effort unless Dhruv specifies otherwise. Use the reported model ID
-and set the effort in `target.options`. Record provider, model, and effort
-only if exposed. Run `codex-ready.sh` (see Preflight) before each round, then
+Use GPT-6.3 Astra at light effort by default, or medium for complex or long-running reviews. Respect explicit selections. In T3, check `orchestrator_capabilities` for the provider, model ID and accepted effort values. Set effort in `target.options`. Use the provider’s value for light (`low` where that is the listed equivalent). Record only verified settings. Run `codex-ready.sh` (see Preflight) before each round, then
 use `delegate_task` every round (`role: "review"`,
 `mode: "async"`). Save `taskId`. New `clientRequestId` per round.
 `childThreadId` is storage, not the next target. Do not use
@@ -67,12 +57,11 @@ Preflight: run [codex-ready.sh](codex-ready.sh) by its path in this skill's
 folder before every Codex start, on any route. It spends no quota: it reads
 the last usage-limit notice recorded on this machine. `codex: ready` means
 start Codex. `codex: out until <time>` means run that round on the stand-in,
-Claude Fable 5.2 at medium effort, with the same brief; do not ask Dhruv.
+Claude Fable 5.2 at high effort, with the same brief; do not ask Dhruv.
 Name the stand-in in the ledger, the report, and the `Reviewed with` line.
 When a Codex start fails with "You've hit your usage limit", pipe its error
 text (or its `t3_thread_read`) into `<skill dir>/codex-ready.sh --record`, so
-later rounds and other threads see it. A stand-in round counts as a Codex
-round for the budget, agreement, and the verdict line. If Codex is known to
+later rounds and other threads see it. A stand-in round counts toward the same budget and agreement criteria. Attribute its verdict to Fable. If Codex is known to
 be back early (credits bought), delete its state file,
 `${CODEX_READY_STATE:-~/.local/state/codex-ready/until}`.
 
@@ -85,10 +74,10 @@ first.
 Fall back only when T3 is unavailable or its calls fail. Run
 `codex-ready.sh` first on this route too. Inside Codex, use a
 native Codex subagent if it supports the selected model and effort, and keep its ID.
-Otherwise, use the Codex CLI. Round 1:
-`codex exec -m <codex-model> -c model_reasoning_effort=low -s read-only -C <repo> --json "<brief>"`. Save
+Otherwise use the Codex CLI. On this installation substitute `low` for light or `medium` for medium in both commands. Round 1:
+`codex exec -m gpt-6.3-astra -c model_reasoning_effort=<effort> -s read-only -C <repo> --json "<brief>"`. Save
 the `thread_id` from the first JSON event. Later rounds:
-`codex exec resume <thread_id> -c model_reasoning_effort=low -c sandbox_mode="read-only" "<brief>"`.
+`codex exec resume <thread_id> -c model_reasoning_effort=<effort> -c sandbox_mode="read-only" "<brief>"`.
 Use the requested effort in both commands if Dhruv overrides the default. If no
 route runs Codex at the selected effort, report the blocker.
 
@@ -106,19 +95,15 @@ Round 1 brief (T3 children get no history):
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
 Repo: <abs path> Base: <base.sh output> Intent: <intent> Out of scope: <scope> Checks: <results>
 See: git diff <base> [-- <paths>]; git status --short (read untracked).
-Use $thermo-nuclear-review for correctness and security, and
+If available, use $thermo-nuclear-review for correctness and security, and
 $thermo-nuclear-code-quality-review for maintainability, on this diff only
 (SKILL.md files under ~/.agents/skills/ if not loaded). This brief's scope,
 labels, and reply format override theirs.
 Read surrounding code. Find bugs, broken callers, mismatch with intent.
-Skip style unless it hides a bug. Hold to the smallest change. Flag code,
-tests, or guards the intent does not need. Other paths, rare cases, small
-perf, extra compat: nits. Quality: flag what this diff makes worse (tangled
-branches, a file pushed past 1k lines, a duplicated helper, a needless
-wrapper). A simpler way to write this same change is a should. Restructuring
-code the change does not need is a nit.
-blocker = intended case wrong, or a security hole. should = real bug callers
-will hit, in intent, or a quality regression above. nit = rest.
+Evaluate impact, likelihood and evidence. A rare failure can still be a blocker.
+Blocker = broken core behavior or serious risk, including data loss and security.
+Should = material defect or maintainability regression introduced by this change.
+Nit = optional polish. Include evidence and state any uncertainty.
 Reply:
 VERDICT: APPROVE or CHANGES
 S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
@@ -126,30 +111,21 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 
 ## 3. Answer findings
 
-Codex hunts; you judge. It finds real problems but cannot tell a rock from a
-diamond, so ignore its severity, reasoning, and suggested fix. Treat each
-finding as a pointer: read the code and decide yourself whether it is real,
-how much it matters, and what the fix is. Another path, rare case, or small
-cost is a nit, whatever label it came with. Every severity this skill acts on
-(budget, next round, stop) is your grade, not Codex's.
+Consider the reviewer's reasoning and proposed fix. Verify each claim against the code, tests or a reproduction. Grade it independently by impact and likelihood. Use your verified grade for the budget and escalation.
 
-- Agree: smallest fix. Prefer delete or narrow over new lock, cache,
-  helper, or option. Fix the case that happened. Add one focused test
-  that fails without the fix, if intent needs it.
-- Disagree: say why, with evidence (file:line, test, output).
-- Out of scope or nit: decline in one line. List as follow-up.
+- Fix confirmed issues at their cause within scope. Add focused coverage where needed.
+- Support disagreements with evidence and track unresolved risks.
+- Explain declined nits and separate follow-ups from blockers.
 
-Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
-review grew the diff, cut first. Do not agree just to end the loop.
+Update the ledger and rerun affected checks. Check `git diff --shortstat <base>` for scope creep.
 
 ## 4. Next round
 
-Start one only if budget remains and a blocker or should is open, behavior code changed, or approval does not cover the current behavior diff. If behavior code changes after approval (for example a bot or CI fix), run one round scoped to that change, even past budget. Run `codex-ready.sh` again, then use a fresh `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief, the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base diff, and the change since last round. Tell Codex: open ids and changed code only. Mark each old id `resolved` or `still open: <reason>`.
+Start one only if budget remains and a blocker or should is open, behavior code changed, or approval does not cover the current behavior diff. If behavior code changes after approval (for example a bot or CI fix), run one round scoped to that change, even past budget. Run `codex-ready.sh` again, then use a fresh `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief, the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base diff, and the change since last round. Limit follow-up review to open IDs and changed code unless the approach was rewritten. Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
-Agreed: APPROVE, or only nits and follow-ups left, on the current behavior diff, no blocker or should open,
-no concern of your own. Stuck: an item stays disputed after two replies,
+Agreement requires review of the current behavior diff, no unresolved blocker or required fix and no outstanding concern of your own. Only nits and documented follow-ups may remain. Stuck: an item stays disputed after two replies,
 or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end is not approval. An extra round past budget that does not end in
 agreement is stuck too. When `full-send` or `full-stop` called this skill, ask
@@ -158,10 +134,8 @@ with that skill's "Asking Dhruv" rules, never in plain chat; the same goes for
 
 Do not push or rebase during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR, or a calling skill (`full-send`,
-`full-stop`) allows it. When the change has a PR and you agreed, add this line
-to its description above the model blurb, with `gh pr edit` if there is
-nothing to push: `Reviewed with codex-loop: <N> rounds with <model>. Codex verdict: approved`
-Add `on <effort>` only if verified. Update N after any later round.
+`full-stop`) allows it. When authorized to update the PR or Trail, put the review record above the closing model credit. Update it after later rounds.
 
-Report: rounds, model, what Codex changed, diff size before/after, fixed and
-declined findings with reasons, usage if exposed (else say not), pushed or not.
+`Reviewed with codex-loop: <N> rounds. <actual reviewer(s) and their verdicts>. <remaining concerns or follow-ups>.`
+
+Distinguish your decision from each reviewer’s actual verdict. A declined nit does not turn CHANGES into APPROVE. Report rounds, verified models and efforts, changes, diff size before and after, outcomes with reasons, available usage and whether you pushed.

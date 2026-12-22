@@ -6,12 +6,11 @@ description: Monitor a pull request through review and CI. Use when the user ask
 
 # Babysit PR
 
-> On a repo whose `origin` is `entire://...` there is no GitHub: a PR is an Entire Trail. Use the Trail mapping in the global "Entire" instructions in place of every `gh` and PR step below.
+> For Entire origins and enrolled mirrors, use the [Entire workflow](../file-pr/entire.md) in place of GitHub operations below.
 
-Some repos have AI review bots; most of ours, and every Entire trail, have
-none. When a repo has them, they're helpful, even if not always right.
+Check which reviewers and automated checks actually ran on this change. When a repo has them, they're helpful, even if not always right.
 
-If your harness offers tools to monitor a PR, use them so you can respond when
+For Entire, use the shared watch instructions above. For GitHub, if your harness offers tools to monitor a PR, use them so you can respond when
 comments arrive. First handle the comments and checks already on the PR, since
 the watcher only reports new ones. Then, in T3 Code, call `watch_pull_request`
 and end your turn. T3 Code wakes you when a check fails, the required checks
@@ -39,13 +38,9 @@ wait for it yourself in the same turn, for example with
 wakes you for (Claude Code: `run_in_background` or Monitor). Never end a turn
 on "I'll do X once Y" unless Y is an event the watcher reports.
 
-Only act on checks and comments newer than the latest push. Verify every bot
-finding against the source before changing code. Fix real findings and CI
-failures, distinguish repository failures from infrastructure flakes, and reply
-with a written reason when dismissing false positives. Rerun a failure you
-believe is a flake. It is a flake only if it does not happen again.
+Use CI results for the latest head. Carry open feedback forward until you verify the fix, explain why it no longer applies or dismiss it with evidence. Check each finding against the current code. Fix real failures within scope. A passing retry alone cannot prove a flake. Check the failure logs and cause before calling it infrastructure.
 
-Keep an eye on changes to `main` and rebase when needed. `watch_pull_request`
+Keep an eye on changes to the target base and rebase when needed and authorized. During a review round, collect feedback without editing, rebasing or pushing. `watch_pull_request`
 reports conflicts only, so check for BEHIND yourself before you call the PR
 ready. Right before a merge, `git fetch` and check the PR again: never merge
 when it is BEHIND or DIRTY, or when base commits that landed after the last
@@ -53,23 +48,14 @@ green run touch this PR's files. If an overlapping PR
 makes this one obsolete, stop monitoring, report it to the user, and ask before
 closing the PR unless closure was explicitly authorized.
 
-If a review bot leaves feedback you believe is not worth addressing, reply and
-resolve the comment. Format every comment left on Dhruv's behalf with the
-`leaving-pr-comments` skill.
+When authorized to reply, explain dismissals with evidence before resolving feedback. Follow `leaving-pr-comments` for responses.
 
 Screenshots and videos help as well. Use the `file-upload` skill when needed.
 
 Do not let review feedback expand the PR beyond the user's original goal.
-Review loops grow a PR one cheap-looking fix at a time. Fix real bugs in the
-intended case; decline the rest with a written reason and list them as
-follow-ups: unneeded tests, guards for edge cases that do not matter, extra
-compatibility, small performance costs. Prefer the fix that deletes or narrows
-code.
+Review loops grow a PR one cheap-looking fix at a time. Judge findings by evidence, likelihood and impact. Handle serious rare cases. Explain scope decisions and record unrelated improvements separately.
 
-If nothing has changed, stay quiet rather than posting filler comments. Stop
-when the review bots and required checks are green on the latest commit. A bot
+If nothing has changed, stay quiet rather than posting filler comments. Stop when required reviews and checks are complete on the current head and unresolved feedback has been addressed or escalated. A bot
 that only asks for a human review is not a code finding. A bot notice with no
 findings (for example "does not receive automatic reviews") is not a review:
-treat that bot as absent. Merge only when the
-user explicitly requested it; otherwise report that the PR is ready, with one
-line per check and reviewer.
+treat that bot as absent. Merge only with explicit authority and after all gates pass. Otherwise report the actual state, including outstanding blockers and the status of each check and reviewer.

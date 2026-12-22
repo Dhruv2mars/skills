@@ -1,94 +1,45 @@
 ---
 name: council
-description: Get review or feedback from a council of two models (GPT-6.3 Astra, Fable 5.2) and loop until they agree. Use when the user says "council".
+description: Consult Fable 5.2, Opus 5.6 and GPT-6.3 Astra when Dhruv requests council. Give independent advice or run a bounded implementation review, according to the request.
 ---
 
 # Council
 
-> On a repo whose `origin` is `entire://...` there is no GitHub: a PR is an Entire Trail. Use the Trail mapping in the global "Entire" instructions in place of every `gh` and PR step below.
+For Entire origins and enrolled mirrors, follow the [Entire workflow](../file-pr/entire.md) for all hosting operations.
 
-Before an audit, address outstanding PR comments, fix known issues, and run
-relevant checks. Give council the updated implementation; do not defer known
-fixes until reviews return. If the user wants to discard the implementation
-and explore new ideas, skip fixes to code being replaced.
+## Choose the scope
+
+- **Advice** covers opinions, design, brainstorming and a second opinion requested by `codex-loop`. Give the members the goal, constraints and evidence. Ask each for a recommendation, trade-offs and the strongest objection. Return a synthesis with disagreements and your own judgment after one read-only round. No edits, publishing, scoring or consensus loop.
+- **Implementation review** covers an actual change. Reviewers stay read-only. For review alone, report findings and stop. Only fix and re-review when the task also authorizes implementation. In that case address verified outstanding issues and run relevant checks before requesting review.
 
 ## Members
 
-Two delegates:
+Start independent delegates for all three, including a fresh Opus delegate when Opus is the lead. Give each the same evidence and brief without showing them the other responses. Respect explicit member or effort choices.
 
-- GPT-6.3 Astra at low effort
-- Claude Fable 5.2 at medium effort
+| Delegate | Effort |
+| --- | --- |
+| Claude Fable 5.2 | high |
+| Claude Opus 5.6 | high |
+| GPT-6.3 Astra | light or medium |
 
-If Dhruv names other members for this request, use those. If a member is
-unavailable, report it instead of substituting. Codex being out is the
-exception: when `codex-ready.sh` says so, Fable reviews alone that round and
-the results table shows `out` for Astra. If Astra fails on the usage limit
-mid-round, record it and `task_cancel` it as in `codex-loop` step 2, and
-show `out`. Do not ask Dhruv.
+Use high for both Claude members. For Astra, choose medium for complex or long-running work when warranted. Follow the [review setup](../codex-loop/SKILL.md#2-start-codex) for Astra's effort values and quota preflight. Check quota before each round. If quota runs out, record the limit, cancel and verify any paused Astra run, then continue with Fable and Opus. Mark Astra as `out`. Never duplicate Fable as a stand-in. Report any other unavailable member or unsupported effort without substituting. Missing responses and timeouts never count as approval.
 
-## Start them
+## Dispatch
 
-In T3, call `orchestrator_capabilities` and find each model. Before each
-round, run `codex-ready.sh` from `codex-loop` (its step 2 Preflight); start
-Astra only when it prints `codex: ready`. A model may be
-offered by only one provider instance (Fable can sit on a second Claude
-profile); use the instance that lists it. Start both in parallel with
-`delegate_task` (`role: "review"`, `mode: "async"`), each member's effort in
-`target.options`, a new `clientRequestId` each round, and keep every `taskId`.
-In Claude Code, T3 tools are deferred: load them with ToolSearch first.
+Run `codex-loop/codex-ready.sh` before starting Astra on any route, every round. In T3, use `orchestrator_capabilities` to select supported providers, model IDs and effort options. Launch the members in parallel with `delegate_task`, role `review`, mode `async` and each effort in `target.options`. Use a unique request ID for each launch, keep task IDs and follow the returned wait instructions. Outside T3 use available native delegates and the read-only Codex CLI fallback from `codex-loop` for Astra after preflight.
 
-Without T3, use native subagents for the models your harness runs (keep each
-subagent's ID), and, after `codex-ready.sh`, `codex-loop`'s Codex CLI fallback for Astra, with
-`-c model_reasoning_effort=low`. Give each member the effort listed above.
+Include the request and relevant context in each brief. No edits, commits, pushes, PR comments or further delegation by members. Review each answer against the evidence. Leave files unchanged while a member reviews them. Wait for all required responses before closing the round. A result explicitly marked nonblocking by Dhruv may arrive later as feedback only.
 
-Give each delegate the request and relevant context; children get no history.
-For review or feedback, keep them read-only: no edits, commits, pushes, PR
-comments, or subagents. For a code review, scope the change with `codex-loop`
-step 1, then send its round 1 brief and add a line asking for
-`SCORE: <n>/10`. Wait for the notices; do not poll. A timeout, error, or no
-reply is not approval.
+## Implementation review
 
-Do not wait idle. When a result arrives, check its findings against the code
-at once and decide what to fix while the other delegate runs. Do not edit
-files while a delegate still reviews the same checkout. If the user marks a
-delegate as non-blocking, do not wait for it; treat a late result as feedback
-and do not record its score.
+Use only the scope, review brief and round rules from [codex-loop](../codex-loop/SKILL.md), adding `SCORE: <n>/10` for each member. The panel is the review. Do not launch an extra reviewer. Judge findings independently. A majority or a numerical score cannot override a verified blocker.
 
-Collect their responses and summarize the useful findings, disagreements, and
-recommended next steps.
+For authorized fixes, apply the agreed changes and verify them. One pass by the panel counts as one round. Recheck only affected behavior and open findings with the available members. Follow codex-loop's round limits, evidence requirements and escalation rules. Its single-reviewer rule does not apply here. Never invoke another council recursively. Stop when the current change is covered and only nits or follow-ups remain. If stuck, use the calling workflow's escalation rules and report unresolved disagreement.
 
-## Loop
+Report the actual members, verdicts, rounds and scores in the final reply. When authorized to update a PR or Trail, put the results above the closing attribution in its description or intent. Use `no score` for a missing score, `out` for quota, and `unavailable` for an unavailable member. Omit scores for nonblocking feedback. Never invent a verdict.
 
-Count each full review pass as one round. A fresh review after fixes starts a
-new round. Check each finding yourself and answer it like `codex-loop` step 3:
-smallest fix, or disagree with evidence, or decline as a nit. For later
-rounds, follow `codex-loop` step 4 for each delegate, keeping the SCORE line.
-
-If you agree with their recommendations, make the changes and request a fresh
-review after. Continue until both are satisfied. Use `codex-loop`'s round
-budget and stuck rules; stop early when every delegate returns only nits. Its
-one-reviewer rule does not apply. When `full-send` or `full-stop` is driving,
-ask Dhruv with that skill's "Asking Dhruv" rules.
-
-Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited.
-
-## Results
-
-If the work ends in a pull request, put this section in the description, above
-the closing model line:
-
-```markdown
-## Council review
-
-Rounds: 2
-
-| Delegate | Round 1 | Round 2 |
-| --- | --- | --- |
-| GPT-6.3 Astra | 8/10 | 10/10 |
-| Claude Fable 5.2 | 7/10 | 9/10 |
-```
-
-If a delegate gives no score, write `no score`. Do not invent one. If the PR is
-open, edit the description; do not post a comment for this. If there is no PR,
-put the same results in the final reply only.
+| Delegate | Round 1 |
+| --- | --- |
+| Claude Fable 5.2 | <score> |
+| Claude Opus 5.6 | <score> |
+| GPT-6.3 Astra | <score> |

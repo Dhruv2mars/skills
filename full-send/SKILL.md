@@ -1,19 +1,15 @@
 ---
 name: full-send
-description: Take work to a merged PR end to end, with no one watching. Use whenever a message says "full send" anywhere in it, typed by Dhruv or written in a brief by another agent, including short follow-ups like "full send this pr".
+description: Take work through review and merge when Dhruv explicitly requests "full send" or another agent transfers ownership of that entire request. Skip scoped subtasks and mere mentions.
 ---
 
 # Full Send
 
-> On a repo whose `origin` is `entire://...` there is no GitHub: a PR is an Entire Trail. Use the Trail mapping in the global "Entire" instructions in place of every `gh` and PR step below.
+> For Entire origins and enrolled mirrors, use the [Entire workflow](../file-pr/entire.md) in place of GitHub operations below.
 
-If the user triggered this, it's because they are not watching this thread, and
-they want you to complete the work end-to-end autonomously. Your updates and
-your final message go unread until long after you stop. You own the work from
-its current state to a merged PR.
+Apply this workflow only to Dhruv’s explicit "full send" request or a handoff of that whole request. A scoped subtask carries no delivery authority.
 
-If the user did not explicitly request "full send" in some clear way, do not
-assume full autonomy. If they did, everything below applies.
+Own the task through merge. Work autonomously within the approved scope.
 
 ## Authority
 
@@ -37,6 +33,8 @@ use, browser automation, simulators and devices, running the app or a dev
 server, screenshots, and visual checks. List the method you used in the
 report.
 
+Filesystem stress tests, loops creating or deleting thousands of files, and other workloads that could saturate fseventsd still require Dhruv's explicit approval.
+
 Rules about how to test still apply: the right command, fixture, browser, or
 computer-use model. This permission only removes the ask-first step. It covers
 only the tests this task needs, does not extend to the steps under "Asking
@@ -44,17 +42,14 @@ Dhruv", and does not bypass a harness or system approval prompt.
 
 ## Steps
 
-1. **Finish the change.** Complete the goal from the request with the smallest
-   change that works. Fix the case that happened, not every case that could.
-   If you are on the default branch, create a branch first. Commit as you go
-   and push the branch at each milestone, so a resumed thread can pick the
-   work up if this one dies.
+1. **Finish the change.** Complete the requested outcome. Address the underlying
+   cause where applicable and avoid unnecessary complexity or scope creep.
+   If you are on the default branch, create a branch first. Choose useful recovery points for commits and pushes. Respect the review restrictions below.
 2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **File the PR** with the `file-pr` skill. Rebase onto the latest default
-   branch first. Add one short line to the description that says how you proved
+3. **File the PR** with the `file-pr` skill. Update against the latest intended base first, preserving any stack. Recheck affected behavior if the base changes. Add one short line to the description that says how you proved
    the change.
 4. **Get it reviewed.** Run the `codex-loop` skill and watch the PR with the
-   `babysit-pr` skill at the same time, so Codex and the repo's AI review bots
+   `babysit-pr` skill at the same time, so the reviewer and the repo's AI review bots
    review in parallel. See "Review".
 5. **Merge** when the ready check passes. See "Ready check and merge".
 6. **Report.** See "Report".
@@ -63,7 +58,7 @@ If the goal needs several PRs, run steps 2 to 5 for each one, and report them
 all.
 
 Stay active from step 1 to step 6. If you end your turn while checks, bots or
-Codex are pending, the work stops, because nobody will prompt you again. Before
+review are pending, the work stops, because nobody will prompt you again. Before
 you end a turn, make sure the next event you need will wake you. See
 `babysit-pr`. Never end a turn on "I'll merge once X": merge in the turn
 where the check passes.
@@ -73,15 +68,16 @@ where the check passes.
 Proof is evidence you observed yourself in this session: command output, a
 reproduction, a screenshot. Use the most direct proof the change allows:
 
-- Reproduce the original failure, apply the fix, then watch the same
-  reproduction pass.
+- For bugs, reproduce the failure before and after the fix when feasible. Otherwise use the strongest available evidence and explain the gap.
+- For new behavior, demonstrate that the acceptance criteria hold.
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
 - Add one focused test that fails without the fix, when the behavior has none
   and the repo has a test setup.
 - For UI and runtime behavior, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Use the harness's own
-  browser (T3's `preview_*` tools), or Helium through computer use. Never use
-  Chrome, headless Chrome, or Playwright. Attach screenshots with the
+  browser (T3's `preview_*` tools), or the external browser your global
+  instructions allow, through computer use. Never use Chrome, headless Chrome,
+  or Playwright. Attach screenshots with the
   `file-upload` skill.
 
 Clean up only what you created, by exact path. When you cannot find a way to
@@ -92,24 +88,21 @@ prove a change, you do not have full confidence. Ask Dhruv.
 Run the `codex-loop` skill on the PR, and keep watching the PR with `babysit-pr`
 while it runs. `codex-loop` owns the review: the rounds, when to push, the
 `Reviewed with codex-loop` line, and when a later change needs another round.
-This skill counts as permission to push once Codex agrees.
+Push after the review reaches agreement on the current behavior.
 
-While a Codex round runs, collect bot findings and CI results, but do not edit,
+While a review round runs, collect bot findings and CI results, but do not edit,
 push, or rebase. Between rounds, fix real bot findings and CI failures along
-with Codex's findings, so Codex reviews those fixes too. After the loop, keep
+with reviewer findings. Include those fixes in the next review. After the loop, keep
 babysitting until the bots and checks settle on the latest commit.
 
 A repo may have no review bots, or its bots may skip the PR (for example
-"does not receive automatic reviews"). Treat those bots as absent. Codex is the
-reviewer then.
+"does not receive automatic reviews"). Treat those bots as absent. The independent review is still required.
 
 ## Delegating
 
-When you hand any of this work to another agent or thread, start its brief with
-"Full send. Use the full-send skill." word for word, then give the goal, scope,
-and context. Do not restate, narrow, or extend this skill's rules in the brief.
-Codex review briefs from `codex-loop` are the exception: they stay review-only and
-use `codex-loop`'s own brief.
+Only when transferring the whole task, start the new brief with "Full send. Use the full-send skill." Include the original request, scope and current progress. The new owner takes over the remaining workflow.
+
+For a subtask, give the delegate its objective, scope and success criteria. Omit the handoff prefix. The delegate returns its work and evidence to you. You retain responsibility for integration, verification and delivery. Keep `codex-loop` briefs review-only.
 
 ## Asking Dhruv
 
@@ -124,7 +117,7 @@ Ask only when you cannot continue alone:
 
 - You cannot prove the change.
 - The ready check cannot pass, and you cannot fix that yourself.
-- Codex and you still disagree on a blocker or should when the loop stops.
+- You and the reviewer still disagree on a blocker or should when the loop stops.
 - The next step is outside "Authority": deleting data, touching production
   when the request is not itself production work, changing things outside the
   repo, or closing a PR.
@@ -135,36 +128,31 @@ Decide everything else yourself with sensible defaults, and list those decisions
 in the report.
 
 If no question tool is available, or it refuses or errors, take the safe path:
-leave the PR open and unmerged, call `unwatch_pull_request`, and start your final
+leave the PR open and unmerged, stop any watcher you started, and start your final
 message with the question.
 
 ## Ready check and merge
 
-Check the live PR on GitHub, not your local state. Merge only when all of these
+Check the live change on its source host. Merge only when all of these
 are true on the latest pushed commit. If any of them fails, go back to the
 steps: fix it, prove the fix, push, and review again.
 
 - Your proof covers every change in the diff, and the description says how
-  you proved it. Screenshots or recordings are attached for UI changes. The
+  you proved it. UI changes include visible proof on the source host. The
   description matches the final diff, and the PR is ready, not a draft. On an
   Entire trail, `trail-ready.sh` printed `trail: ready` or
-  `trail: open, no approval gate`; quote that line wherever you describe the
+  `trail: open, no approval gate (not marked ready)`; quote that line wherever you describe the
   trail's state, and never call a trail without an approval gate ready.
-- Codex agreed on the current behavior diff (see `codex-loop`), and the
+- The current behavior diff passed `codex-loop` review, and the
   description has the `Reviewed with codex-loop` line.
-- Required checks are green. Every failure is fixed, or proven to be an
-  infrastructure flake by a passing rerun.
+- Required checks are green. Fix failures or show evidence of an external cause and a passing rerun. A passing retry alone cannot establish the cause.
 - Review bots that actually reviewed have finished, and each finding is fixed
   or dismissed with a written reason.
-- No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it as
+- Required approvals are present and no human review still requests changes.
+- The branch is up to date with the intended base, and the source host reports it as
   mergeable.
 
-Merge with the method the repo uses. Check the allowed methods and recent merged
-PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
-PR as merged. Never use `--admin` or other bypasses. A bot that only asks for a
-human review is not a blocker when you have full confidence; note it in the
-report. After the merge, call `unwatch_pull_request` and stop working.
+Merge on the source host using the repo's permitted method. Respect merge queues and required human approvals. Never bypass protection or enable auto-merge without explicit authority. If a bot only suggests a human review, mention it in the report. Confirm the merge on the host, complete any required mirror sync and stop your watcher.
 
 ## Report
 
@@ -172,5 +160,5 @@ Keep it short:
 
 - PR link and merge commit.
 - Proof, in a line or two.
-- Codex: rounds and verdict. Bots and checks: one line each.
+- Review: actual reviewers, rounds and verdicts. Bots and checks: one line each.
 - Decisions made for Dhruv, as bullets, or "none".

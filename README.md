@@ -8,12 +8,12 @@ My agent skills for Claude Code and Codex.
 | --- | --- |
 | `full-send` | On "full send", the agent finishes the work, files the PR, gets it reviewed by Codex and the review bots, gets CI green, and merges it. |
 | `full-stop` | Same as `full-send`, but it stops before merging so I can merge. |
-| `codex-loop` | GPT-6.3 Astra reviews at low effort with a default budget of 3 rounds. `codex-ready.sh` checks Codex's usage limit first; Fable 5.2 stands in while it is out. |
-| `council` | GPT-6.3 Astra and Fable 5.2 review the change in parallel, and the agent loops until both agree. |
+| `codex-loop` | GPT-6.3 Astra reviews at light or medium effort with a default budget of 3 rounds. `codex-ready.sh` checks Codex's usage limit first; Fable 5.2 at high stands in while it is out. |
+| `council` | Fable 5.2, Opus 5.6 and GPT-6.3 Astra give independent advice, or review a change in bounded rounds. |
 | `takeover` | Continues someone else's PR, branch, or agent thread. |
 | `modernize` | Rebases an old PR and decides if it should still exist. |
 | `file-pr` | Opens a short PR. |
-| `file-upload` | Adds before/after screenshots and a screen recording to a PR with `gh --attach`. |
+| `file-upload` | Captures before/after screenshots and recordings and attaches them to an Entire Trail or a GitHub PR. |
 | `babysit-pr` | Watches a PR through CI and review until it can merge. |
 | `leaving-pr-comments` | Formats the PR comments an agent posts for me. |
 | `thermo-nuclear-review` | Codex's checklist for bugs, breaking changes, and security issues during `codex-loop`. |

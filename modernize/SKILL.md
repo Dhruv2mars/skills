@@ -5,7 +5,7 @@ description: Bring an old PR up to date and decide if it should still exist. Use
 
 # Modernize
 
-> On a repo whose `origin` is `entire://...` there is no GitHub: a PR is an Entire Trail. Use the Trail mapping in the global "Entire" instructions in place of every `gh` and PR step below. To find related Trails, run `entire trail list --project <forge>/<owner> --json`.
+> For Entire origins and enrolled mirrors, use the [Entire workflow](../file-pr/entire.md) in place of GitHub operations below.
 
 Modernize the idea, not just the branch. A clean rebase does not prove that the
 PR still belongs in the product.

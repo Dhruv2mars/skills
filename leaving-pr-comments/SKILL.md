@@ -9,9 +9,9 @@ description: Format and post agent-authored GitHub pull request
 
 # Leaving PR Comments
 
-> On a repo whose `origin` is `entire://...` there is no GitHub: a PR is an Entire Trail. Use the Trail mapping in the global "Entire" instructions in place of every `gh` and PR step below.
+> For Entire origins and enrolled mirrors, use the [Entire workflow](../file-pr/entire.md) in place of GitHub operations below.
 
-Prefix every agent-authored comment left on Dhruv's behalf with this GitHub note
+For GitHub, prefix each agent-authored comment on Dhruv's behalf with this note
 callout:
 
 ```md
@@ -21,9 +21,7 @@ callout:
 Actual comment starts here.
 ```
 
-Replace `<model>` with the public name of the model that wrote the comment,
-for example "Claude Opus 5.5" or "GPT-6.3 Astra". Never use a model ID or slug
-such as `claude-opus-5-5` or `gpt-6.3-astra`.
+Use the actual public model name for `<model>`. Omit internal IDs. On Entire use findings for review feedback. Keep GitHub-specific callouts on GitHub.
 
 Keep the attribution inside the note and the reply outside it. Add no
 horizontal rule, heading, signature, or second attribution. Use this format
@@ -36,5 +34,4 @@ check, or reproduction, keep it short with no canned thanks or status
 narration, and separate verified facts from judgment.
 
 Before posting, check the whole comment, including quotes and attachments,
-for secrets and private details. After posting, confirm GitHub returned the
-comment or review URL. Resolve a review thread only after its reply posted.
+for secrets and private details. After posting, verify the result on the source host. Resolve a review thread only after its reply posted.

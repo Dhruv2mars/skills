@@ -1,14 +1,11 @@
 ---
 name: file-upload
-description: Add before/after screenshots and a screen recording to a GitHub PR or issue. Use when a PR needs visual proof, for example a UI change. GitHub only.
+description: Capture visual proof for an Entire Trail, GitHub PR or issue and attach it when posting is authorized.
 ---
 
 # File upload
 
-Show the change instead of describing it: a before/after pair of screenshots,
-plus a short recording when something moves. `gh --attach` uploads the files
-to GitHub when it posts, so there is no script and no other host. Needs gh
-2.99+ and write access to the repo.
+Capture matching before and after images and record interactions when useful. Check the audience and inspect every frame for secrets and private details before publishing. Never attach private repository media to a public post. Keep evidence local unless posting is authorized.
 
 ## Capture
 
@@ -19,8 +16,9 @@ to GitHub when it posts, so there is no script and no other host. Needs gh
   the pair lines up in a table.
 - Record a video only when the change moves or responds to input. Skip it for
   a static change.
-- Use computer use to drive whatever changed: a web page in its own Helium
-  window, a desktop app, or a CLI in a terminal. Never Chrome.
+- Use computer use to drive whatever changed: a web page in its own
+  window of the browser your global instructions allow, a desktop app, or a CLI
+  in a terminal. Never Chrome.
 - Save the media with macOS `screencapture` on that one window. It captures at
   the screen's real resolution, even when other windows cover it. Find the
   window's id and size:
@@ -40,7 +38,13 @@ to GitHub when it posts, so there is no script and no other host. Needs gh
 - Only the app on screen: no other tabs, no secrets, tokens, `.env` values or
   private data.
 
-## Write and post
+## Entire Trails and enrolled mirrors
+
+Follow the [Entire workflow](../file-pr/entire.md) for image attachments and verification. Keep unsupported media local and report its location and limitations. Skip the GitHub steps below.
+
+## GitHub-native PRs and issues
+
+Use `gh --attach` with gh 2.99+ and write access.
 
 Put `body.md` and the media in one temporary folder and run `gh` from there.
 gh resolves `./` paths against the body file's folder first, then the current
@@ -75,8 +79,8 @@ gh pr create --body-file body.md --attach ./before.png --attach ./after.png --at
   Post without media and tell Dhruv.
 - Never attach media from a private repo to a public post.
 
-## Check
+### Check the GitHub post
 
-Run `gh pr view --json body -q .body` and confirm no `./` paths are left and
-the video URL sits alone on its own line. Then open the PR and confirm the
+Read back the published PR, issue or comment and confirm no `./` paths are left and
+the video URL sits alone on its own line. Then open the post and confirm the
 images show with sharp text and the video plays.

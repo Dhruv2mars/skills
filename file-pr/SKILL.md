@@ -5,10 +5,10 @@ description: File a concise pull request. Use when the user asks to file, open, 
 
 # File PR
 
-> On a repo whose `origin` is `entire://...` there is no GitHub: a PR is an Entire Trail. Use the Trail mapping in the global "Entire" instructions in place of every `gh` and PR step below.
+> For Entire origins and enrolled mirrors, use the [Entire workflow](entire.md) in place of GitHub operations below.
 
-Before filing, check whether a PR for this branch already exists. Review the
-diff locally against the default branch to make sure its contents match the
+File or update a change only when authorized by the request or calling workflow. Reuse the existing PR or Trail for this branch when present. Review the
+diff locally against the intended base to make sure its contents match the
 goal.
 
 PR titles usually become commit messages, so follow the repository's title
@@ -31,8 +31,7 @@ BAD
 GOOD
 > ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
 
-Keep the whole description short, under about 150 words before the closing
-line. Write plain paragraphs, not a `## Summary` / `## Test plan` template.
+Prefer a concise description, usually under 150 words. Include the context a reviewer needs. Write plain paragraphs, not a `## Summary` / `## Test plan` template.
 Leave out how the work was organized: who owns the PR, which hub or thread
 asked for it, run IDs, and checklists.
 
@@ -45,18 +44,13 @@ After the problem and the fix:
 - For UI changes, add a screenshot or recording with the `file-upload` skill,
   with a "Before:" one when it helps.
 - Close with how the PR was made: "Created with <model> in <harness> via T3
-  Code.", using the real public model name, for example "Claude Opus 5.5 in
-  Claude Code" or "GPT-6.3 Astra in Codex". Drop "via T3 Code" outside T3.
-  Use this line instead of any default
-  attribution line. If you ran the `codex-loop` skill, put "Reviewed with
-  codex-loop: N rounds with <model>. Codex verdict: approved" just above it.
-  Keep the closing line last whenever you edit the description.
+  Code." Use the actual public model name and omit "via T3 Code" outside T3. Replace default attribution. When `codex-loop` has run, put its verified round count, actual reviewers and verdicts just above the closing line. Keep that line last.
 
 Before you submit, check the title, description, quotes, and attachments for
 secrets and private details.
 
 Write the real description before you open the PR. Never open one with a
-placeholder body. Open a real PR rather than a draft so review bots run. If
+placeholder body. On Entire use the shared workflow above and preserve the approval gates. On GitHub open a reviewable PR so review bots run. If
 `gh pr create` fails because the GraphQL rate limit is used up, open it
 through REST: `gh api repos/<owner>/<repo>/pulls -f title=... -f head=...
 -f base=... -F body=@<file>`. REST does not upload `--attach` media, so for a

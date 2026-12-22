@@ -1,11 +1,13 @@
 ---
 name: postplan
-description: Publish a self-contained HTML page to Postplan and return its public shareable URL. Use when the user says postplan, or asks to publish, share, or get a link for a plan, report, doc, or artifact; to update or version an already-published draft; to list published drafts; or when a postplan upload is rejected or auth fails.
+description: Publish or update a public Postplan page on request, list existing drafts, or troubleshoot uploads and authentication.
 ---
 
 # postplan
 
 Publish a plan, report, or artifact as a public HTML page at `https://<draft-id>.postplan.dev`.
+
+A local file link is sufficient for a request to open or link a local artifact. Lookups and troubleshooting are read-only unless a change is requested. Upload only when Dhruv clearly asks to publish publicly or update a published draft. Confirm the intended destination if visibility is ambiguous.
 
 ## Steps
 
@@ -22,7 +24,7 @@ Done when the CLI prints a URL and it loads.
 
 ## Living pages
 
-A draft's URL never changes as versions accumulate, so a draft is the right shape for a progress tracker, status page, or running log — share the link once, then keep re-uploading. To keep one:
+A draft's URL never changes as versions accumulate, so a draft is the right shape for a progress tracker, status page, or running log — share the link once and reuse it for authorized updates. To keep one:
 
 - **Keep the source file at a durable path** — `~/postplan-drafts/<name>.html`, or inside the repo the work lives in. A scratch or temp path loses the file, and a lost file means a new draft and a dead link.
 - **Update with a bare re-upload:** `bunx postplan@latest upload <same-path>`, alone. Every flag that mints a fresh draft orphans the URL people are already holding.
