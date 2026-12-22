@@ -18,7 +18,7 @@ Capture matching before and after images and record interactions when useful. Ch
   a static change.
 - Use computer use to drive whatever changed: a web page in its own
   window of the browser your global instructions allow, a desktop app, or a CLI
-  in a terminal. Never Chrome.
+  in a terminal.
 - Save the media with macOS `screencapture` on that one window. It captures at
   the screen's real resolution, even when other windows cover it. Find the
   window's id and size:

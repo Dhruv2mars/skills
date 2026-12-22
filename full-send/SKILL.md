@@ -76,8 +76,8 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - For UI and runtime behavior, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Use the harness's own
   browser (T3's `preview_*` tools), or the external browser your global
-  instructions allow, through computer use. Never use Chrome, headless Chrome,
-  or Playwright. Attach screenshots with the
+  instructions allow, through computer use. No headless browser or Playwright
+  unless those instructions allow it. Attach screenshots with the
   `file-upload` skill.
 
 Clean up only what you created, by exact path. When you cannot find a way to
