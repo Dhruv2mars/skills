@@ -71,8 +71,10 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - For bugs, reproduce the failure before and after the fix when feasible. Otherwise use the strongest available evidence and explain the gap.
 - For new behavior, demonstrate that the acceptance criteria hold.
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when the behavior has none
-  and the repo has a test setup.
+- Prove the failure before and the fix after when reproducible. Save the
+  evidence before removing temporary repros. Follow repo test requirements.
+  Otherwise keep a focused regression test only for a realistic failure
+  existing checks miss.
 - For UI and runtime behavior, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Use only the browser and
   computer-use routes your global instructions allow on this machine; that

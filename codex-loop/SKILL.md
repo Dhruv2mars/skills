@@ -92,6 +92,7 @@ cancel, verify stop, restart with the ledger.
 Round 1 brief (T3 children get no history):
 
 ```
+Flag redundant tests. For a missing test, name a realistic regression and explain why current checks and supplied proof fall short. Respect required repo coverage.
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
 Repo: <abs path> Base: <base.sh output> Intent: <intent> Out of scope: <scope> Checks: <results>
 See: git diff <base> [-- <paths>]; git status --short (read untracked).

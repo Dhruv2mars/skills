@@ -11,6 +11,15 @@ Apply this workflow only to Dhruv’s explicit "full stop" request or a handoff 
 
 Own the task until it is ready for Dhruv to merge. Never merge it. Work autonomously within the approved scope.
 
+## When Dhruv disputes the diff or requests changes
+
+Before investigating or editing, verify the change is still open. If merged or closed, stop and report it. Confirm auto-merge and queueing are off. This overrides the normal ready step until resolved.
+
+- On Entire, use `entire trail ready --undo` on the verified task branch with an approval gate. For a branch without a gate, keep it open. Record WIP in the branch-specific intent without changing other branches or editing the mirror.
+- On GitHub-native PRs, convert to draft and prefix the title with `WIP:`.
+
+Verify the resulting state. If blocked, report the actual state immediately. Keep WIP through unresolved handoff. Once resolved, verified and pushed, remove only your WIP markers, follow the normal readiness rules and recheck CI and reviews.
+
 ## Authority
 
 You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on
@@ -58,8 +67,10 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - For bugs, reproduce the failure before and after the fix when feasible. Otherwise use the strongest available evidence and explain the gap.
 - For new behavior, demonstrate that the acceptance criteria hold.
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when the behavior has none
-  and the repo has a test setup.
+- Prove the failure before and the fix after when reproducible. Save the
+  evidence before removing temporary repros. Follow repo test requirements.
+  Otherwise keep a focused regression test only for a realistic failure
+  existing checks miss.
 - For UI and runtime behavior, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Use only the browser and
   computer-use routes your global instructions allow on this machine; that

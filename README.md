@@ -10,6 +10,7 @@ My agent skills for Claude Code and Codex.
 | `full-stop` | Same as `full-send`, but it stops before merging so I can merge. |
 | `codex-loop` | GPT-6.3 Astra reviews at light or medium effort with a default budget of 3 rounds. `codex-ready.sh` checks Codex's usage limit first; Fable 5.2 at high stands in while it is out. |
 | `council` | Fable 5.2, Opus 5.6 and GPT-6.3 Astra give independent advice, or review a change in bounded rounds. |
+| `catch-up` | On “catch up” or “catch me up”, rebase and summarize active work or close obsolete work from this thread and settle it. |
 | `takeover` | Continues someone else's PR, branch, or agent thread. |
 | `modernize` | Rebases an old PR and decides if it should still exist. |
 | `file-pr` | Opens a short PR. |
@@ -37,7 +38,7 @@ into every Claude config dir you run (`~/.claude`, and any `CLAUDE_CONFIG_DIR`
 profile such as `~/.claude-work`):
 
 ```sh
-for s in full-send full-stop codex-loop council takeover modernize file-pr file-upload babysit-pr leaving-pr-comments postplan github-mirror ci-gh unslop; do
+for s in full-send full-stop codex-loop council catch-up takeover modernize file-pr file-upload babysit-pr leaving-pr-comments postplan github-mirror ci-gh unslop; do
   ln -sfn ~/.agents/skills/$s ~/.claude/skills/$s
 done
 ```
@@ -49,5 +50,5 @@ Run `git pull` to update every linked skill.
 
 ## Credit
 
-- `full-send`, `full-stop`, `codex-loop`, `takeover`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` are rebuilt from skills Theo Browne ([@t3dotgg](https://github.com/t3dotgg)) showed on stream. `council` and `modernize` come from his [tstack](https://github.com/t3dotgg/tstack). Synced with tstack through [`11e37a7`](https://github.com/t3dotgg/tstack/commit/11e37a7) (2026-11-11); diff `skills/` from there to catch up. `file-upload` started from his idea and was redesigned.
-- The thermo-nuclear pair comes from Cursor's [cursor/plugins](https://github.com/cursor/plugins/tree/main/thermos/skills).
+- `full-send`, `full-stop`, `codex-loop`, `takeover`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` are rebuilt from skills Theo Browne ([@t3dotgg](https://github.com/t3dotgg)) showed on stream. `catch-up`, `council` and `modernize` come from his [tstack](https://github.com/t3dotgg/tstack). Reviewed shared skills against tstack through [`b4260d8`](https://github.com/t3dotgg/tstack/commit/b4260d8) (2026-12-14); diff `skills/` from there to catch up. `file-upload` started from his idea and was redesigned.
+- The thermo-nuclear pair comes from Cursor's [cursor/plugins](https://github.com/cursor/plugins/tree/main/thermos/skills). Reviewed through [`5102244`](https://github.com/cursor/plugins/commit/5102244) (2026-05-28).

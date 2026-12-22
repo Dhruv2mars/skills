@@ -38,7 +38,7 @@ wait for it yourself in the same turn, for example with
 wakes you for (Claude Code: `run_in_background` or Monitor). Never end a turn
 on "I'll do X once Y" unless Y is an event the watcher reports.
 
-Use CI results for the latest head. Carry open feedback forward until you verify the fix, explain why it no longer applies or dismiss it with evidence. Check each finding against the current code. Fix real failures within scope. A passing retry alone cannot prove a flake. Check the failure logs and cause before calling it infrastructure.
+Use CI results for the latest head. Carry open feedback forward until you verify the fix, explain why it no longer applies or dismiss it with evidence. Check each finding against the current code. Fix real failures within scope. Prove each fix and keep permanent tests only when required or when they cover a realistic regression existing checks miss. A passing retry alone cannot prove a flake. Check the failure logs and cause before calling it infrastructure.
 
 Keep an eye on changes to the target base and rebase when needed and authorized. During a review round, collect feedback without editing, rebasing or pushing. `watch_pull_request`
 reports conflicts only, so check for BEHIND yourself before you call the PR

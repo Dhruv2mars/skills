@@ -21,7 +21,7 @@ callout:
 Actual comment starts here.
 ```
 
-Use the actual public model name for `<model>`. Omit internal IDs. On Entire use findings for review feedback. Keep GitHub-specific callouts on GitHub.
+Use the human-readable model name reported by the harness for `<model>`, even if unfamiliar. Use the harness name alone if no model name is exposed. Omit internal IDs. On Entire use findings for review feedback. Keep GitHub-specific callouts on GitHub.
 
 Keep the attribution inside the note and the reply outside it. Add no
 horizontal rule, heading, signature, or second attribution. Use this format

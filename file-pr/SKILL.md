@@ -38,13 +38,13 @@ asked for it, run IDs, and checklists.
 After the problem and the fix:
 
 - Say how you proved the change in a line or two, with the numbers that matter.
-  Link a CI run instead of listing every check.
+  Link a CI run instead of listing every check. If you removed a temporary repro, include its before/after result and say `Tests kept: none` when applicable.
 - Name anything you knowingly left alone under "Not in this PR" or "Known and
   left alone".
 - For UI changes, add a screenshot or recording with the `file-upload` skill,
   with a "Before:" one when it helps.
 - Close with how the PR was made: "Created with <model> in <harness> via T3
-  Code." Use the actual public model name and omit "via T3 Code" outside T3. Replace default attribution. When `codex-loop` has run, put its verified round count, actual reviewers and verdicts just above the closing line. Keep that line last.
+  Code." Use the human-readable model name reported by the harness, even if unfamiliar. Include models of delegates who wrote changes. If no name is exposed, credit the harness alone. Omit internal IDs and omit "via T3 Code" outside T3. Replace default attribution. When `codex-loop` has run, put its verified round count, actual reviewers and verdicts just above the closing line. Keep that line last.
 
 Before you submit, check the title, description, quotes, and attachments for
 secrets and private details.

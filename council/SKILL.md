@@ -34,6 +34,8 @@ Include the request and relevant context in each brief. No edits, commits, pushe
 
 Use only the scope, review brief and round rules from [codex-loop](../codex-loop/SKILL.md), adding `SCORE: <n>/10` for each member. The panel is the review. Do not launch an extra reviewer. Judge findings independently. A majority or a numerical score cannot override a verified blocker.
 
+Never add tests or helpers just to raise a score. Judge direct proof against the repo’s testing requirements.
+
 For authorized fixes, apply the agreed changes and verify them. One pass by the panel counts as one round. Recheck only affected behavior and open findings with the available members. Follow codex-loop's round limits, evidence requirements and escalation rules. Its single-reviewer rule does not apply here. Never invoke another council recursively. Stop when the current change is covered and only nits or follow-ups remain. If stuck, use the calling workflow's escalation rules and report unresolved disagreement.
 
 Report the actual members, verdicts, rounds and scores in the final reply. When authorized to update a PR or Trail, put the results above the closing attribution in its description or intent. Use `no score` for a missing score, `out` for quota, and `unavailable` for an unavailable member. Omit scores for nonblocking feedback. Never invent a verdict.
