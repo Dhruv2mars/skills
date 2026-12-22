@@ -24,6 +24,12 @@ My agent skills for Claude Code and Codex.
 | `github-mirror` | Puts an Entire repo on its public GitHub mirror, with free Actions CI reported back to Entire trails. |
 | `ci-gh` | Makes CI on GitHub Actions as fast as possible. |
 | `unslop` | Cuts AI tells from any writing. |
+| `reframe` | Teaches the terminology behind a rough idea and rewrites the prompt using it. |
+| `sharpen` | Refines a prompt with expert methods, primary evidence and ways to check the result. |
+| `reflect` | Finds lasting lessons in a conversation and proposes updates to existing skills. |
+| `correct` | Turns recurring mistakes into enforceable checks and verifies them against past failures. |
+| `no-prose` | Audits agent instructions, replaces enforceable rules with checks and tests which guidance helps. |
+| `retrospective` | Uses all three to propose improvements for one project without changing it. |
 
 ## Install
 
@@ -38,7 +44,7 @@ into every Claude config dir you run (`~/.claude`, and any `CLAUDE_CONFIG_DIR`
 profile such as `~/.claude-work`):
 
 ```sh
-for s in full-send full-stop codex-loop council catch-up takeover modernize file-pr file-upload babysit-pr leaving-pr-comments postplan github-mirror ci-gh unslop; do
+for s in full-send full-stop codex-loop council catch-up takeover modernize file-pr file-upload babysit-pr leaving-pr-comments postplan github-mirror ci-gh unslop reframe sharpen reflect correct no-prose retrospective; do
   ln -sfn ~/.agents/skills/$s ~/.claude/skills/$s
 done
 ```
@@ -50,5 +56,6 @@ Run `git pull` to update every linked skill.
 
 ## Credit
 
+- `unslop`, `reframe`, `sharpen`, `reflect`, `correct` and `no-prose` come from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills). `reframe` and `sharpen` match [`aa9d1df`](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb) with model invocation enabled.
 - `full-send`, `full-stop`, `codex-loop`, `takeover`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` are rebuilt from skills Theo Browne ([@t3dotgg](https://github.com/t3dotgg)) showed on stream. `catch-up`, `council` and `modernize` come from his [tstack](https://github.com/t3dotgg/tstack). Reviewed shared skills against tstack through [`b4260d8`](https://github.com/t3dotgg/tstack/commit/b4260d8) (2026-12-14); diff `skills/` from there to catch up. `file-upload` started from his idea and was redesigned.
 - The thermo-nuclear pair comes from Cursor's [cursor/plugins](https://github.com/cursor/plugins/tree/main/thermos/skills). Reviewed through [`5102244`](https://github.com/cursor/plugins/commit/5102244) (2026-05-28).

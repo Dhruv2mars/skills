@@ -42,6 +42,8 @@ Dhruv", and does not bypass a harness or system approval prompt.
 
 ## Steps
 
+For nontrivial work, use [sharpen](../sharpen/SKILL.md)'s four questions to plan the work and its proof. Test uncertain technical choices when a small experiment can settle them. Stay within scope and proceed without returning a rewritten prompt.
+
 1. **Finish the change.** Complete the requested outcome. Address the underlying
    cause where applicable and avoid unnecessary complexity or scope creep.
    If you are on the default branch, create a branch first. Choose useful recovery points for commits and pushes. Respect the review restrictions below.

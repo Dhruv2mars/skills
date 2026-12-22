@@ -94,13 +94,14 @@ Round 1 brief (T3 children get no history):
 ```
 Flag redundant tests. For a missing test, name a realistic regression and explain why current checks and supplied proof fall short. Respect required repo coverage.
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
+Request: <Dhruv's relevant words and later constraints, with secrets removed>
 Repo: <abs path> Base: <base.sh output> Intent: <intent> Out of scope: <scope> Checks: <results>
 See: git diff <base> [-- <paths>]; git status --short (read untracked).
 If available, use $thermo-nuclear-review for correctness and security, and
 $thermo-nuclear-code-quality-review for maintainability, on this diff only
 (SKILL.md files under ~/.agents/skills/ if not loaded). This brief's scope,
 labels, and reply format override theirs.
-Read surrounding code. Find bugs, broken callers, mismatch with intent.
+Read surrounding code. Find bugs, broken callers and mismatches between the request, stated intent and implementation.
 Evaluate impact, likelihood and evidence. A rare failure can still be a blocker.
 Blocker = broken core behavior or serious risk, including data loss and security.
 Should = material defect or maintainability regression introduced by this change.

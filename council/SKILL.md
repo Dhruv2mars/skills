@@ -9,7 +9,7 @@ For Entire origins and enrolled mirrors, follow the [Entire workflow](../file-pr
 
 ## Choose the scope
 
-- **Advice** covers opinions, design, brainstorming and a second opinion requested by `codex-loop`. Give the members the goal, constraints and evidence. Ask each for a recommendation, trade-offs and the strongest objection. Return a synthesis with disagreements and your own judgment after one read-only round. No edits, publishing, scoring or consensus loop.
+- **Advice** covers opinions, design, brainstorming and a second opinion requested by `codex-loop`. Use [sharpen](../sharpen/SKILL.md)'s four questions to prepare the brief. Preserve Dhruv's relevant wording and later constraints. Distinguish assumptions from requirements. Ask each member to challenge the framing, recommend an approach, explain the trade-offs and strongest objection, and identify any experiment that could settle a disputed choice. Return a synthesis with disagreements and your own judgment after one read-only round. No edits, publishing, scoring or consensus loop.
 - **Implementation review** covers an actual change. Reviewers stay read-only. For review alone, report findings and stop. Only fix and re-review when the task also authorizes implementation. In that case address verified outstanding issues and run relevant checks before requesting review.
 
 ## Members
