@@ -68,6 +68,10 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 
 - For bugs, reproduce the failure before and after the fix when feasible. Otherwise use the strongest available evidence and explain the gap.
 - For new behavior, demonstrate that the acceptance criteria hold.
+- When the project has a verification skill, use it to exercise the affected
+  behavior and keep its evidence. If your change alters that behavior, update
+  its feature file in the same PR. If the project has none, build one only when
+  the task calls for it.
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
 - Prove the failure before and the fix after when reproducible. Save the
   evidence before removing temporary repros. Follow repo test requirements.

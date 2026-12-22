@@ -30,6 +30,8 @@ My agent skills for Claude Code and Codex.
 | `correct` | Turns recurring mistakes into enforceable checks and verifies them against past failures. |
 | `no-prose` | Audits agent instructions, replaces enforceable rules with checks and tests which guidance helps. |
 | `retrospective` | Uses all three to propose improvements for one project without changing it. |
+| `create-verification-skill` | Builds a project-local skill that drives the real app and captures proof, with a map of its main features. |
+| `maintain-verification-skill` | Checks that skill against the source and the running app, and fixes what has drifted. |
 
 ## Install
 
@@ -44,7 +46,7 @@ into every Claude config dir you run (`~/.claude`, and any `CLAUDE_CONFIG_DIR`
 profile such as `~/.claude-work`):
 
 ```sh
-for s in full-send full-stop codex-loop council catch-up takeover modernize file-pr file-upload babysit-pr leaving-pr-comments postplan github-mirror ci-gh unslop reframe sharpen reflect correct no-prose retrospective; do
+for s in full-send full-stop codex-loop council catch-up takeover modernize file-pr file-upload babysit-pr leaving-pr-comments postplan github-mirror ci-gh unslop reframe sharpen reflect correct no-prose retrospective create-verification-skill maintain-verification-skill; do
   ln -sfn ~/.agents/skills/$s ~/.claude/skills/$s
 done
 ```
@@ -56,6 +58,6 @@ Run `git pull` to update every linked skill.
 
 ## Credit
 
-- `unslop`, `reframe`, `sharpen`, `reflect`, `correct` and `no-prose` come from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills). `reframe` and `sharpen` match [`aa9d1df`](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb) with model invocation enabled.
+- `unslop`, `reframe`, `sharpen`, `reflect`, `correct`, `no-prose`, `create-verification-skill` and `maintain-verification-skill` come from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills). `reframe` and `sharpen` match [`aa9d1df`](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb) with model invocation enabled. The verification pair follows [`559923e`](https://github.com/cursor/plugins/commit/559923e0c8236ab1ca43d0ccf56a634248053548), adapted for any harness.
 - `full-send`, `full-stop`, `codex-loop`, `takeover`, `file-pr`, `babysit-pr`, and `leaving-pr-comments` are rebuilt from skills Theo Browne ([@t3dotgg](https://github.com/t3dotgg)) showed on stream. `catch-up`, `council` and `modernize` come from his [tstack](https://github.com/t3dotgg/tstack). Reviewed shared skills against tstack through [`b4260d8`](https://github.com/t3dotgg/tstack/commit/b4260d8) (2026-12-14); diff `skills/` from there to catch up. `file-upload` started from his idea and was redesigned.
 - The thermo-nuclear pair comes from Cursor's [cursor/plugins](https://github.com/cursor/plugins/tree/main/thermos/skills). Reviewed through [`5102244`](https://github.com/cursor/plugins/commit/5102244) (2026-05-28).
